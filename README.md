@@ -17,7 +17,14 @@ MagLabel 3D is released under the [MIT License](LICENSE).
 
 The bundled label fonts keep their own licences: 15 are under the SIL Open Font License 1.1
 and Ubuntu is under the Ubuntu Font Licence 1.0. See [`assets/fonts/`](assets/fonts/README.md).
-The app carries all of these texts too: click **Licences** next to the version number, or run
+The Rust libraries built into the app are listed with their licences in
+[`THIRD-PARTY-LICENSES.txt`](THIRD-PARTY-LICENSES.txt) (mostly MIT and Apache-2.0), generated
+from `Cargo.lock` by [cargo-about](https://github.com/EmbarkStudios/cargo-about). After changing
+dependencies, regenerate it with
+`cargo about generate --frozen --fail -o THIRD-PARTY-LICENSES.txt about.hbs`; CI fails while it
+is out of date.
+
+The app carries all of these texts: click **Licences** next to the version number, or run
 `maglabel3d --licenses`. The release packages also include them as files.
 
 ## What it does
@@ -53,6 +60,7 @@ The app carries all of these texts too: click **Licences** next to the version n
 | `tests/reference.rs` | Checks the exports against output recorded from the Electron app. |
 | `tools/electron-reference/` | The Electron script that records that output. |
 | `packaging/` | The macOS `Info.plist` and the Linux `.desktop` file used by CI. |
+| `about.toml`, `about.hbs` | cargo-about settings and template for `THIRD-PARTY-LICENSES.txt`. |
 
 Keep this project out of OneDrive / iCloud: `target/` is large and platform-specific.
 

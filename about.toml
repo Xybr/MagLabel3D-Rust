@@ -1,0 +1,18 @@
+# cargo-about: generates THIRD-PARTY-LICENSES.txt, the licences of every crate built into
+# the app. Regenerate after changing dependencies:
+#   cargo about generate --frozen --fail -o THIRD-PARTY-LICENSES.txt about.hbs
+# CI fails if the committed file is out of date.
+accepted = [
+    "MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause",
+    "BSD-3-Clause", "BSL-1.0", "ISC", "Zlib", "Unicode-3.0", "Unlicense", "CC0-1.0",
+    "0BSD", "MPL-2.0", "bzip2-1.0.6", "OFL-1.1", "Ubuntu-font-1.0",
+]
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+]
+ignore-dev-dependencies = true
+ignore-build-dependencies = true
+ignore-transitive-dependencies = false

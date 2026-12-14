@@ -41,5 +41,6 @@ assets = [
     ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/maglabel3d.png", "644"],
     ["assets/fonts/OFL.txt", "usr/share/doc/maglabel3d/fonts-OFL.txt", "644"],
     ["assets/fonts/UFL.txt", "usr/share/doc/maglabel3d/fonts-UFL.txt", "644"],
+    ["THIRD-PARTY-LICENSES.txt", "usr/share/doc/maglabel3d/THIRD-PARTY-LICENSES.txt", "644"],
 ]
 license-file = ["LICENSE", "0"]

@@ -85,7 +85,8 @@ jobs:
           exe=target/${{ matrix.target }}/release/maglabel3d
           "$exe" --export smoke-params.json smoke-out
           "$exe" --licenses > licenses.txt
-          grep -q "MIT License" licenses.txt && grep -q "SIL OPEN FONT LICENSE" licenses.txt && grep -q "UBUNTU FONT LICENCE" licenses.txt
+          grep -q "MIT License" licenses.txt && grep -q "SIL OPEN FONT LICENSE" licenses.txt && grep -q "UBUNTU FONT LICENCE" licenses.txt \
+            && grep -q "Third-party software in MagLabel 3D" licenses.txt
           cat smoke-out.json
           grep -q '"watertight": true' smoke-out.json
           test -s smoke-out.3mf && test -s smoke-out.stl
@@ -109,10 +110,24 @@ jobs:
           cp LICENSE "$app/Contents/Resources/LICENSE.txt"
           cp assets/fonts/OFL.txt "$app/Contents/Resources/fonts-OFL.txt"
           cp assets/fonts/UFL.txt "$app/Contents/Resources/fonts-UFL.txt"
+          cp THIRD-PARTY-LICENSES.txt "$app/Contents/Resources/THIRD-PARTY-LICENSES.txt"
           codesign --force --deep --sign - "$app"
           ln -s /Applications dmg/Applications
           hdiutil create -volname "MagLabel 3D" -srcfolder dmg -ov -format UDZO \
             "dist/MagLabel3D-$ver-${{ matrix.name }}.dmg"
+
+      - name: Install cargo-about
+        if: runner.os == 'Linux'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.3
+
+      - name: Third-party licences up to date
+        # THIRD-PARTY-LICENSES.txt must match Cargo.lock; regenerate it as about.toml says
+        if: runner.os == 'Linux'
+        run: |
+          cargo about generate --frozen --fail -o "$RUNNER_TEMP/third-party.txt" about.hbs
+          diff -u THIRD-PARTY-LICENSES.txt "$RUNNER_TEMP/third-party.txt"
 
       - name: Install cargo-deb
         if: runner.os == 'Linux'
@@ -131,6 +146,7 @@ jobs:
           cp LICENSE "pkg/maglabel3d-$ver/LICENSE"
           cp assets/fonts/OFL.txt "pkg/maglabel3d-$ver/fonts-OFL.txt"
           cp assets/fonts/UFL.txt "pkg/maglabel3d-$ver/fonts-UFL.txt"
+          cp THIRD-PARTY-LICENSES.txt "pkg/maglabel3d-$ver/THIRD-PARTY-LICENSES.txt"
           tar -C pkg -czf "dist/MagLabel3D-$ver-${{ matrix.name }}.tar.gz" "maglabel3d-$ver"
 
       - uses: actions/upload-artifact@v7

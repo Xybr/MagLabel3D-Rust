@@ -562,7 +562,7 @@ impl MagLabelApp {
                             .inner_margin(Margin::symmetric(5, 1))
                             .show(ui, |ui| ui.label(RichText::new(format!("v{}", env!("CARGO_PKG_VERSION"))).monospace().size(10.0).color(EMERALD_LIGHT)));
                         if ui.add(egui::Label::new(RichText::new("Licences").size(10.5).color(MUTED).underline()).sense(egui::Sense::click()))
-                            .on_hover_text("MIT License and the label fonts' licences")
+                            .on_hover_text("MagLabel 3D's MIT License, the fonts' licences and the third-party libraries'")
                             .clicked()
                         {
                             self.show_licenses = true;
@@ -585,8 +585,15 @@ impl MagLabelApp {
                 .default_size([560.0, 520.0])
                 .collapsible(false)
                 .show(ui.ctx(), |ui| {
-                    egui::ScrollArea::vertical().show(ui, |ui| {
-                        ui.add(egui::Label::new(RichText::new(maglabel3d::licenses::all()).monospace().size(11.0)).wrap());
+                    // ~8,000 lines: lay out only the rows in view
+                    let lines = maglabel3d::licenses::lines();
+                    let font = egui::FontId::monospace(11.0);
+                    let row_h = ui.fonts_mut(|f| f.row_height(&font));
+                    ui.spacing_mut().item_spacing.y = 0.0; // before show_rows: it counts rows with this spacing
+                    egui::ScrollArea::both().auto_shrink([false, false]).show_rows(ui, row_h, lines.len(), |ui, rows| {
+                        for line in &lines[rows] {
+                            ui.add(egui::Label::new(RichText::new(line.as_str()).font(font.clone())).extend());
+                        }
                     });
                 });
             self.show_licenses = open;
