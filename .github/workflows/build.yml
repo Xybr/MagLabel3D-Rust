@@ -1,4 +1,4 @@
-# Builds MagLabel 3D for Windows, macOS (Apple silicon and Intel) and Linux.
+# Builds MagLabel 3D for Windows, macOS (Apple silicon and Intel) and Linux (x64 and ARM64).
 # - Every push to main and every pull request: test, build and package; the packages are
 #   attached to the run as downloadable artifacts.
 # - Run it by hand from the Actions tab ("Run workflow") for the same.
@@ -41,6 +41,11 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             name: linux-x64
+            native: true
+          # Native ARM runner (free for public repositories), so tests and the smoke test run
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            name: linux-arm64
             native: true
     runs-on: ${{ matrix.os }}
     defaults:
@@ -117,14 +122,15 @@ jobs:
             "dist/MagLabel3D-$ver-${{ matrix.name }}.dmg"
 
       - name: Install cargo-about
-        if: runner.os == 'Linux'
+        if: matrix.name == 'linux-x64'
         uses: taiki-e/install-action@v2
         with:
           tool: cargo-about@0.9.3
 
       - name: Third-party licences up to date
         # THIRD-PARTY-LICENSES.txt must match Cargo.lock; regenerate it as about.toml says
-        if: runner.os == 'Linux'
+        # (once is enough: it covers every target)
+        if: matrix.name == 'linux-x64'
         run: |
           cargo about generate --frozen --fail -o "$RUNNER_TEMP/third-party.txt" about.hbs
           # some crates ship licence files with CRLF line ends; the repo stores LF
