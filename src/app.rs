@@ -414,10 +414,14 @@ fn toggle(ui: &mut egui::Ui, on: &mut bool, accent: Color32) -> egui::Response {
 fn switch_row(ui: &mut egui::Ui, title: &str, subtitle: &str, on: &mut bool, accent: Color32) -> bool {
     let mut changed = false;
     ui.horizontal(|ui| {
+        // Keep the text clear of the toggle: cap its column and let long subtitles wrap.
+        let gap = 12.0;
+        let text_w = (ui.available_width() - 36.0 - gap).max(60.0);
         ui.vertical(|ui| {
-            ui.label(RichText::new(title).strong().size(12.5));
+            ui.set_max_width(text_w);
+            ui.add(egui::Label::new(RichText::new(title).strong().size(12.5)).wrap());
             if !subtitle.is_empty() {
-                ui.label(RichText::new(subtitle).size(10.5).color(MUTED));
+                ui.add(egui::Label::new(RichText::new(subtitle).size(10.5).color(MUTED)).wrap());
             }
         });
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -555,11 +559,16 @@ impl MagLabelApp {
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(PANEL).inner_margin(Margin::same(14)))
             .show(ui, |ui| {
+                // Screenshot mode can show the end of the sidebar (MAGLABEL_VIEW=sidebar-end)
+                let to_end = self.screenshot.is_some() && std::env::var("MAGLABEL_VIEW").is_ok_and(|v| v.contains("sidebar-end"));
                 egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                     self.section_text(ui);
                     self.section_plate(ui);
                     self.section_magnets(ui);
                     self.section_filaments(ui);
+                    if to_end {
+                        ui.scroll_to_cursor(Some(egui::Align::BOTTOM));
+                    }
                 });
             });
     }
@@ -782,6 +791,7 @@ impl MagLabelApp {
                     .corner_radius(CornerRadius::same(8))
                     .inner_margin(Margin::same(8))
                     .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
                         ui.label(
                             RichText::new("Base thickness auto-clamped to keep a solid roof above the magnets / floor below the inlay.")
                                 .size(11.0)
