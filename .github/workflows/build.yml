@@ -84,6 +84,8 @@ jobs:
           echo '{"text":"CI smoke\nTest","enableFaceLayer":true,"italicSlant":10}' > smoke-params.json
           exe=target/${{ matrix.target }}/release/maglabel3d
           "$exe" --export smoke-params.json smoke-out
+          "$exe" --licenses > licenses.txt
+          grep -q "MIT License" licenses.txt && grep -q "SIL OPEN FONT LICENSE" licenses.txt && grep -q "UBUNTU FONT LICENCE" licenses.txt
           cat smoke-out.json
           grep -q '"watertight": true' smoke-out.json
           test -s smoke-out.3mf && test -s smoke-out.stl
@@ -104,6 +106,9 @@ jobs:
           cp target/${{ matrix.target }}/release/maglabel3d "$app/Contents/MacOS/"
           cp assets/icon.icns "$app/Contents/Resources/icon.icns"
           sed "s/VERSION/$ver/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
+          cp LICENSE "$app/Contents/Resources/LICENSE.txt"
+          cp assets/fonts/OFL.txt "$app/Contents/Resources/fonts-OFL.txt"
+          cp assets/fonts/UFL.txt "$app/Contents/Resources/fonts-UFL.txt"
           codesign --force --deep --sign - "$app"
           ln -s /Applications dmg/Applications
           hdiutil create -volname "MagLabel 3D" -srcfolder dmg -ov -format UDZO \
@@ -123,6 +128,9 @@ jobs:
           cargo deb --no-build --target ${{ matrix.target }} -o dist/
           cp target/${{ matrix.target }}/release/maglabel3d packaging/linux/maglabel3d.desktop "pkg/maglabel3d-$ver/"
           cp assets/icon-256.png "pkg/maglabel3d-$ver/maglabel3d.png"
+          cp LICENSE "pkg/maglabel3d-$ver/LICENSE"
+          cp assets/fonts/OFL.txt "pkg/maglabel3d-$ver/fonts-OFL.txt"
+          cp assets/fonts/UFL.txt "pkg/maglabel3d-$ver/fonts-UFL.txt"
           tar -C pkg -czf "dist/MagLabel3D-$ver-${{ matrix.name }}.tar.gz" "maglabel3d-$ver"
 
       - uses: actions/upload-artifact@v7

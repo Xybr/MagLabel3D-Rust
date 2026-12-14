@@ -7,7 +7,7 @@ use maglabel3d::{export, font::LabelFont, geometry::build_label, params::Params,
 
 fn usage() -> ! {
     eprintln!(
-        "MagLabel 3D {}\n\nUsage:\n  maglabel3d                         open the app\n  maglabel3d --export <params.json> <out-stem>\n                                     build a label headless and write <out-stem>.3mf,\n                                     <out-stem>.stl and <out-stem>.json (read-outs)",
+        "MagLabel 3D {}\n\nUsage:\n  maglabel3d                         open the app\n  maglabel3d --export <params.json> <out-stem>\n                                     build a label headless and write <out-stem>.3mf,\n                                     <out-stem>.stl and <out-stem>.json (read-outs)\n  maglabel3d --licenses              print the app's and the bundled fonts' licences",
         env!("CARGO_PKG_VERSION")
     );
     std::process::exit(2)
@@ -59,6 +59,10 @@ fn main() {
             return;
         }
         Some("--help" | "-h") => usage(),
+        Some("--licenses") => {
+            print!("{}", maglabel3d::licenses::all());
+            return;
+        }
         Some("--version" | "-V") => {
             println!("maglabel3d {}", env!("CARGO_PKG_VERSION"));
             return;

@@ -3,6 +3,7 @@ name = "maglabel3d"
 version = "0.1.0"
 edition = "2024"
 description = "Parametric magnetic label generator: raised or flush text on a plate with inserted magnets, exported as watertight multi-colour 3MF or STL"
+license = "MIT"
 repository = "https://github.com/Xybr/MagLabel3D-Rust"
 authors = ["MagLabel 3D contributors"]
 
@@ -38,4 +39,7 @@ assets = [
     ["target/release/maglabel3d", "usr/bin/", "755"],
     ["packaging/linux/maglabel3d.desktop", "usr/share/applications/", "644"],
     ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/maglabel3d.png", "644"],
+    ["assets/fonts/OFL.txt", "usr/share/doc/maglabel3d/fonts-OFL.txt", "644"],
+    ["assets/fonts/UFL.txt", "usr/share/doc/maglabel3d/fonts-UFL.txt", "644"],
 ]
+license-file = ["LICENSE", "0"]

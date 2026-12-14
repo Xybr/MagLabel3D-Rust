@@ -6,6 +6,7 @@ pub mod export;
 pub mod font;
 pub mod geometry;
 pub mod guide;
+pub mod licenses;
 pub mod mesh;
 pub mod params;
 pub mod poly2d;

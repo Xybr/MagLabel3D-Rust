@@ -75,6 +75,7 @@ pub struct MagLabelApp {
     viewport_aspect: f32,
     /// MAGLABEL_SCREENSHOT=<file.bmp>: save the window once the label is shown, then quit.
     screenshot: Option<(std::path::PathBuf, u32)>,
+    show_licenses: bool,
 }
 
 /// Writes an egui screenshot as a 24-bit BMP.
@@ -149,6 +150,7 @@ impl MagLabelApp {
             last_frame: Instant::now(),
             viewport_aspect: 1.6,
             screenshot: std::env::var_os("MAGLABEL_SCREENSHOT").map(|p| (p.into(), 0)),
+            show_licenses: std::env::var("MAGLABEL_VIEW").is_ok_and(|v| v.contains("licenses")),
         }
     }
 
@@ -559,6 +561,12 @@ impl MagLabelApp {
                             .corner_radius(CornerRadius::same(4))
                             .inner_margin(Margin::symmetric(5, 1))
                             .show(ui, |ui| ui.label(RichText::new(format!("v{}", env!("CARGO_PKG_VERSION"))).monospace().size(10.0).color(EMERALD_LIGHT)));
+                        if ui.add(egui::Label::new(RichText::new("Licences").size(10.5).color(MUTED).underline()).sense(egui::Sense::click()))
+                            .on_hover_text("MIT License and the label fonts' licences")
+                            .clicked()
+                        {
+                            self.show_licenses = true;
+                        }
                     });
                     ui.label(RichText::new("Parametric Embedded-Magnet Label Studio").size(11.0).color(MUTED));
                 });
@@ -569,6 +577,20 @@ impl MagLabelApp {
                 });
             });
         });
+
+        if self.show_licenses {
+            let mut open = true;
+            egui::Window::new("Licences")
+                .open(&mut open)
+                .default_size([560.0, 520.0])
+                .collapsible(false)
+                .show(ui.ctx(), |ui| {
+                    egui::ScrollArea::vertical().show(ui, |ui| {
+                        ui.add(egui::Label::new(RichText::new(maglabel3d::licenses::all()).monospace().size(11.0)).wrap());
+                    });
+                });
+            self.show_licenses = open;
+        }
 
         // Footer: pause guide and exports (laid out first so it stays pinned at the bottom)
         egui::Panel::bottom("footer")

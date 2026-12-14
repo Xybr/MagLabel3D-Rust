@@ -11,6 +11,15 @@ the same controls and the same exports, and no browser engine inside.
 
 MagLabel 3D is co-authored by Mitch 3D.
 
+## License
+
+MagLabel 3D is released under the [MIT License](LICENSE).
+
+The bundled label fonts keep their own licences: 15 are under the SIL Open Font License 1.1
+and Ubuntu is under the Ubuntu Font Licence 1.0. See [`assets/fonts/`](assets/fonts/README.md).
+The app carries all of these texts too: click **Licences** next to the version number, or run
+`maglabel3d --licenses`. The release packages also include them as files.
+
 ## What it does
 
 - Text on a rounded plate, in 16 bundled label fonts or your own `.ttf` / `.otf` / `.woff`.
@@ -40,7 +49,7 @@ MagLabel 3D is co-authored by Mitch 3D.
 | `src/app.rs` | The window: sidebar, viewport and toolbars (egui). |
 | `src/render.rs`, `src/shader.wgsl`, `src/camera.rs` | The 3D preview (wgpu). |
 | `src/worker.rs` | Rebuilds the model on a background thread while you edit. |
-| `assets/` | The 16 label fonts and the app icon (`cargo run --release --example make_icons` regenerates the `.ico` / `.icns`). |
+| `assets/` | The 16 label fonts with their licences, and the app icon (`cargo run --release --example make_icons` regenerates the `.ico` / `.icns`). |
 | `tests/reference.rs` | Checks the exports against output recorded from the Electron app. |
 | `tools/electron-reference/` | The Electron script that records that output. |
 | `packaging/` | The macOS `Info.plist` and the Linux `.desktop` file used by CI. |
