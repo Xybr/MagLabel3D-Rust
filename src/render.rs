@@ -8,7 +8,10 @@ use eframe::egui;
 use eframe::egui_wgpu::{self, wgpu};
 use glam::Vec3;
 
-const COLOR_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
+// A plain (not sRGB) target: the shader writes sRGB-encoded colour itself, as three.js does,
+// so blending happens in sRGB space like the Electron app's, egui can show the texture as it
+// is, and no sRGB texture views are needed (OpenGL / WebGL-class drivers lack them).
+const COLOR_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
 const DEPTH_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
 const SHADOW_SIZE: u32 = 2048;
 
@@ -92,8 +95,6 @@ pub struct Renderer {
     mesh_pipelines: [[wgpu::RenderPipeline; 2]; 2],
     line_pipeline: wgpu::RenderPipeline,
     shadow_pipeline: wgpu::RenderPipeline,
-    grid_major: GpuObject,
-    grid_minor: GpuObject,
     bed: GpuObject,
     base: Option<GpuObject>,
     text: Option<GpuObject>,
@@ -136,7 +137,11 @@ fn wire_vertices(m: &Mesh) -> Vec<Vertex> {
 impl Renderer {
     pub fn new(rs: &egui_wgpu::RenderState) -> Renderer {
         let device = &rs.device;
-        let samples = if rs.adapter.get_texture_format_features(COLOR_FORMAT).flags.sample_count_supported(4)
+        // 4x MSAA on GPUs. A CPU renderer (llvmpipe in WSL or on a blocklisted Linux GPU) gets
+        // none, to keep orbiting smooth there. MAGLABEL_MSAA=1|4 overrides, for testing.
+        let cpu = rs.adapter.get_info().device_type == wgpu::DeviceType::Cpu;
+        let wanted = std::env::var("MAGLABEL_MSAA").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(if cpu { 1 } else { 4 });
+        let samples = if wanted >= 4 && rs.adapter.get_texture_format_features(COLOR_FORMAT).flags.sample_count_supported(4)
             && rs.adapter.get_texture_format_features(DEPTH_FORMAT).flags.sample_count_supported(4)
         {
             4
@@ -334,22 +339,7 @@ impl Renderer {
             cache: None,
         });
 
-        // Static scene: 240 mm grid in 10 mm squares, and the bed's shadow catcher
-        let mut major = Vec::new();
-        let mut minor = Vec::new();
-        for i in 0..=24 {
-            let c = -120.0 + i as f32 * 10.0;
-            let list = if i == 12 { &mut major } else { &mut minor };
-            for (a, b) in [([c, -120.0], [c, 120.0]), ([-120.0, c], [120.0, c])] {
-                list.push(Vertex { pos: [a[0], a[1], -0.02], normal: [0.0, 0.0, 1.0] });
-                list.push(Vertex { pos: [b[0], b[1], -0.02], normal: [0.0, 0.0, 1.0] });
-            }
-        }
-        let unlit = |rgb: [u8; 3]| ObjectUniform {
-            color: { let l = linear(rgb); [l[0], l[1], l[2], 1.0] },
-            mat: [1.0, 0.0, 2.0, 0.0],
-            emissive: [0.0; 4],
-        };
+        // Static scene: the 240 mm print bed, which draws the 10 mm grid and catches the shadow
         let n = [0.0, 0.0, 1.0];
         let bed_verts = [
             [-120.0, -120.0], [120.0, -120.0], [120.0, 120.0],
@@ -359,8 +349,6 @@ impl Renderer {
 
         Renderer {
             samples,
-            grid_major: Self::object(device, &object_layout, &major, unlit([0x2a, 0x39, 0x52])),
-            grid_minor: Self::object(device, &object_layout, &minor, unlit([0x16, 0x1f, 0x2e])),
             bed: Self::object(
                 device,
                 &object_layout,
@@ -447,15 +435,9 @@ impl Renderer {
             dimension: wgpu::TextureDimension::D2,
             format: COLOR_FORMAT,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
-            view_formats: &[wgpu::TextureFormat::Rgba8Unorm],
+            view_formats: &[],
         });
         let color_view = color.create_view(&Default::default());
-        // egui treats sampled texels as gamma-encoded, so it gets a plain-unorm view of the
-        // sRGB bytes (an sRGB view would be decoded to linear and look far too dark).
-        let egui_view = color.create_view(&wgpu::TextureViewDescriptor {
-            format: Some(wgpu::TextureFormat::Rgba8Unorm),
-            ..Default::default()
-        });
         let msaa_view = (self.samples > 1).then(|| {
             device
                 .create_texture(&wgpu::TextureDescriptor {
@@ -484,8 +466,8 @@ impl Renderer {
             .create_view(&Default::default());
         let mut renderer = rs.renderer.write();
         match self.texture_id {
-            Some(id) => renderer.update_egui_texture_from_wgpu_texture(device, &egui_view, wgpu::FilterMode::Linear, id),
-            None => self.texture_id = Some(renderer.register_native_texture(device, &egui_view, wgpu::FilterMode::Linear)),
+            Some(id) => renderer.update_egui_texture_from_wgpu_texture(device, &color_view, wgpu::FilterMode::Linear, id),
+            None => self.texture_id = Some(renderer.register_native_texture(device, &color_view, wgpu::FilterMode::Linear)),
         }
         self.targets = Some(Targets { size, color, color_view, msaa_view, depth_view });
     }
@@ -565,7 +547,7 @@ impl Renderer {
         }
 
         let targets = self.targets.as_ref().unwrap();
-        let bg = linear([0x09, 0x0c, 0x11]);
+        let bg = [0x09 as f32 / 255.0, 0x0c as f32 / 255.0, 0x11 as f32 / 255.0];
         {
             let (view, resolve) = match &targets.msaa_view {
                 Some(m) => (m, Some(&targets.color_view)),
@@ -600,10 +582,6 @@ impl Renderer {
                 pass.set_vertex_buffer(0, o.vbuf.slice(..));
                 pass.draw(0..o.count, 0..1);
             };
-
-            pass.set_pipeline(&self.line_pipeline);
-            draw(&mut pass, &self.grid_minor);
-            draw(&mut pass, &self.grid_major);
 
             let cull = if style.slice_z.is_some() { 1 } else { 0 };
             if style.wireframe {

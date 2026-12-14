@@ -100,6 +100,12 @@ The preview uses wgpu (Direct3D 12, Metal, Vulkan or OpenGL). If no graphics ada
 used, for example a blocklisted Linux driver, the app opens with OpenGL and no 3D preview:
 everything else still works, including the exports.
 
+The app prints the graphics adapter it uses at startup (run it from a terminal to see it). Under
+WSL, Linux has no Vulkan driver for the Windows GPU, so the preview runs on llvmpipe, Mesa's
+CPU renderer: it works, just more slowly, and the `MESA` / `TU` / `ZINK` warnings it prints
+while looking for a GPU are harmless. `WGPU_BACKEND=gl` or `WGPU_BACKEND=vulkan` picks the
+graphics API.
+
 ## Builds for all three platforms
 
 `.github/workflows/build.yml` tests and builds on GitHub Actions for every push to `main` and

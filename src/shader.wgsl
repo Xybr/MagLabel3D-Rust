@@ -13,7 +13,7 @@ struct Globals {
 struct Object {
     // linear rgb + opacity
     color: vec4<f32>,
-    // x: roughness, y: metalness, z: mode (0 lit, 1 shadow catcher, 2 unlit, not tone mapped), w: clip (1 = slice applies)
+    // x: roughness, y: metalness, z: mode (0 lit, 1 print bed: grid + shadow catcher), w: clip (1 = slice applies)
     mat: vec4<f32>,
     // rgb emissive (linear), w: receives shadow
     emissive: vec4<f32>,
@@ -55,6 +55,11 @@ const PI: f32 = 3.141592653589793;
 
 fn srgb_to_linear(c: vec3<f32>) -> vec3<f32> {
     return select(pow((c + 0.055) / 1.055, vec3<f32>(2.4)), c / 12.92, c <= vec3<f32>(0.04045));
+}
+
+fn linear_to_srgb(c: vec3<f32>) -> vec3<f32> {
+    let c1 = clamp(c, vec3<f32>(0.0), vec3<f32>(1.0));
+    return select(1.055 * pow(c1, vec3<f32>(1.0 / 2.4)) - 0.055, c1 * 12.92, c1 <= vec3<f32>(0.0031308));
 }
 
 fn d_ggx(a: f32, ndh: f32) -> f32 {
@@ -117,8 +122,25 @@ fn shadow_visibility(light_clip: vec4<f32>) -> f32 {
     return select(1.0, sum / 9.0, inside);
 }
 
+// The bed grid at `p` (mm), from `fw` = fwidth(p): x = coverage (0..1) of the 10 mm lines,
+// about one pixel wide and antialiased, fading out where they are only a few pixels apart;
+// y = how much of that is the centre lines (x = 0 or y = 0).
+fn bed_grid(p: vec2<f32>, fw_in: vec2<f32>) -> vec2<f32> {
+    let fw = max(fw_in, vec2<f32>(1e-6));
+    let q = p / 10.0;
+    let d = abs(fract(q - 0.5) - 0.5) * 10.0 / fw;
+    let line = 1.0 - clamp(min(d.x, d.y) - 0.5, 0.0, 1.0);
+    let cells_per_px = max(fw.x, fw.y) / 10.0;
+    let fade = 1.0 - clamp((cells_per_px - 0.15) / 0.2, 0.0, 1.0);
+    let dc = abs(p) / fw;
+    let centre = 1.0 - clamp(min(dc.x, dc.y) - 0.5, 0.0, 1.0);
+    return vec2<f32>(max(line * fade, centre), centre);
+}
+
 @fragment
 fn fs_main(in: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
+    // derivatives first, while every fragment of the quad is still running
+    let fw_bed = fwidth(in.world.xy);
     if (o.mat.w > 0.5 && in.world.z > g.params.x) {
         discard;
     }
@@ -126,12 +148,22 @@ fn fs_main(in: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f
     let mode = o.mat.z;
 
     if (mode > 0.5 && mode < 1.5) {
-        // shadow catcher: black, alpha from the key light's shadow
-        return vec4<f32>(0.0, 0.0, 0.0, o.color.a * (1.0 - vis));
-    }
-    if (mode > 1.5) {
-        // unlit (the grid): three.js GridHelper is not tone mapped
-        return o.color;
+        // Print bed: the 10 mm grid (like three.js GridHelper: not tone mapped, brighter centre
+        // lines) with the key light's shadow on top (like ShadowMaterial). The grid is drawn
+        // here, about one pixel wide and antialiased, rather than as line primitives: some
+        // drivers (lavapipe, the CPU Vulkan used in WSL) clip lines that pass behind the camera
+        // into wide blocky strips.
+        let grid = bed_grid(in.world.xy, fw_bed);
+        let cov = grid.x;
+        let centre = grid.y;
+        let line_col = mix(vec3<f32>(0.0863, 0.1216, 0.1804), vec3<f32>(0.1647, 0.2235, 0.3216), centre);
+        let shade = o.color.a * (1.0 - vis);
+        // over the background: grid with coverage `cov`, then black with alpha `shade`
+        let a = 1.0 - (1.0 - cov) * (1.0 - shade);
+        if (a <= 0.0) {
+            discard;
+        }
+        return vec4<f32>(line_col * cov * (1.0 - shade) / a, a);
     }
 
     var n = normalize(in.normal);
@@ -161,5 +193,5 @@ fn fs_main(in: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f
     let hemi = mix(ground, sky, 0.5 * n.z + 0.5) * 0.85;
     col = col + hemi * diffuse / PI;
     col = col + o.emissive.rgb;
-    return vec4<f32>(aces(col), o.color.a);
+    return vec4<f32>(linear_to_srgb(aces(col)), o.color.a);
 }

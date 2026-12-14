@@ -118,6 +118,11 @@ impl MagLabelApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         style(&cc.egui_ctx);
         let ctx = cc.egui_ctx.clone();
+        if let Some(rs) = cc.wgpu_render_state.as_ref() {
+            // Printed for bug reports: which GPU, driver and graphics API the preview uses
+            let i = rs.adapter.get_info();
+            eprintln!("MagLabel 3D preview: {} ({:?}, {:?}, driver {} {})", i.name, i.backend, i.device_type, i.driver, i.driver_info);
+        }
         let renderer = cc.wgpu_render_state.as_ref().map(Renderer::new);
         MagLabelApp {
             p: Params::default(),
@@ -408,6 +413,22 @@ fn toggle(ui: &mut egui::Ui, on: &mut bool, accent: Color32) -> egui::Response {
     let knob = if *on { Color32::WHITE } else { MUTED };
     ui.painter().circle_filled(egui::pos2(x, rect.center().y), 7.0, knob);
     resp
+}
+
+/// A small eye icon (lens outline and pupil), about 12 × 8 points, centred on `c`.
+fn paint_eye(painter: &egui::Painter, c: egui::Pos2, colour: Color32) {
+    let (hw, hh) = (6.0, 3.6);
+    let mut pts = Vec::with_capacity(34);
+    for k in 0..=16 {
+        let t = k as f32 / 16.0;
+        pts.push(egui::pos2(c.x - hw + 2.0 * hw * t, c.y - hh * (std::f32::consts::PI * t).sin()));
+    }
+    for k in 1..16 {
+        let t = 1.0 - k as f32 / 16.0;
+        pts.push(egui::pos2(c.x - hw + 2.0 * hw * t, c.y + hh * (std::f32::consts::PI * t).sin()));
+    }
+    painter.add(egui::Shape::closed_line(pts, Stroke::new(1.2, colour)));
+    painter.circle_filled(c, 1.9, colour);
 }
 
 /// A switch row: title + subtitle on the left, toggle on the right.
@@ -853,13 +874,21 @@ impl MagLabelApp {
             ui.add_space(4.0);
 
             ui.columns(2, |c| {
-                for (i, (label, on)) in [("👁 X-Ray Magnets", &mut self.xray), ("▦ Wireframe", &mut self.wireframe)].into_iter().enumerate() {
-                    let b = egui::Button::new(RichText::new(label).size(12.0).color(if *on { PURPLE_LIGHT } else { TEXT }))
+                // The eye is painted, not a 👁 character: egui's bundled fonts lack that glyph,
+                // and only Windows fills it in from a system font (Linux showed a box).
+                for (i, (label, on)) in [("\u{2003} X-Ray Magnets", &mut self.xray), ("▦ Wireframe", &mut self.wireframe)].into_iter().enumerate() {
+                    let colour = if *on { PURPLE_LIGHT } else { TEXT };
+                    let b = egui::Button::new(RichText::new(label).size(12.0).color(colour))
                         .fill(if *on { PURPLE.gamma_multiply(0.15) } else { INPUT })
                         .stroke(Stroke::new(1.0, if *on { PURPLE } else { BORDER }))
                         .corner_radius(CornerRadius::same(8))
                         .min_size(Vec2::new(c[i].available_width(), 30.0));
-                    if c[i].add(b).clicked() {
+                    let resp = c[i].add(b);
+                    if i == 0 {
+                        let centre = egui::pos2(resp.rect.left() + c[i].spacing().button_padding.x + 6.0, resp.rect.center().y);
+                        paint_eye(c[i].painter(), centre, colour);
+                    }
+                    if resp.clicked() {
                         *on = !*on;
                     }
                 }
@@ -1161,6 +1190,11 @@ impl eframe::App for MagLabelApp {
         if let Some((path, frames)) = &mut self.screenshot {
             if self.model.is_some() && matches!(self.status, BuildStatus::Ready) && self.dirty_since.is_none() {
                 *frames += 1;
+                if *frames == 2 && std::env::var("MAGLABEL_VIEW").is_ok_and(|v| v.contains("close")) {
+                    // after the first fit: zoomed in, low and turned, like orbiting close to the label
+                    self.camera.zoom_by(900.0);
+                    self.camera.orbit(-120.0, -40.0, 900.0);
+                }
                 if *frames == 30 {
                     let (path, ctx) = (path.clone(), ui.ctx().clone());
                     let cb = egui::ScreenshotCallback::new(move |img| {
