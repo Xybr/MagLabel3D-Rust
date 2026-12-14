@@ -68,6 +68,12 @@ impl LabelFont {
         Ok(LabelFont { data: data.clone(), name: name.to_string(), units_per_em, kerning })
     }
 
+    /// Parses a font file chosen by the user: TrueType, OpenType or WOFF.
+    pub fn from_file_bytes(data: Vec<u8>, name: &str) -> Result<LabelFont, String> {
+        let data = if data.starts_with(b"wOFF") { woff_to_sfnt(&data)? } else { data };
+        LabelFont::from_bytes(data, name)
+    }
+
     fn face(&self) -> Face<'_> {
         Face::parse(&self.data, 0).expect("font parsed once already")
     }
@@ -211,6 +217,63 @@ impl OutlineBuilder for Flattener {
     fn close(&mut self) {
         self.flush();
     }
+}
+
+/// Unpacks a WOFF 1.0 file into the TrueType/OpenType font it wraps.
+fn woff_to_sfnt(w: &[u8]) -> Result<Vec<u8>, String> {
+    use std::io::Read;
+    let bad = || "not a valid WOFF file".to_string();
+    let r = Rd(w);
+    let be32 = |at: usize| -> Option<u32> { w.get(at..at + 4).map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]])) };
+    let flavor = be32(4).ok_or_else(bad)?;
+    let n = r.u16(12).ok_or_else(bad)? as usize;
+    let mut tables = Vec::with_capacity(n);
+    for i in 0..n {
+        let e = 44 + i * 20;
+        let tag = w.get(e..e + 4).ok_or_else(bad)?.to_vec();
+        let (off, comp, orig, sum) = (
+            be32(e + 4).ok_or_else(bad)? as usize,
+            be32(e + 8).ok_or_else(bad)? as usize,
+            be32(e + 12).ok_or_else(bad)? as usize,
+            be32(e + 16).ok_or_else(bad)?,
+        );
+        let raw = w.get(off..off + comp).ok_or_else(bad)?;
+        let data = if comp < orig {
+            let mut out = Vec::with_capacity(orig);
+            flate2::read::ZlibDecoder::new(raw).read_to_end(&mut out).map_err(|_| bad())?;
+            out
+        } else {
+            raw.to_vec()
+        };
+        tables.push((tag, sum, data));
+    }
+    let mut pow = 1u16;
+    let mut sel = 0u16;
+    while (pow as usize) * 2 <= n {
+        pow *= 2;
+        sel += 1;
+    }
+    let mut out = Vec::new();
+    out.extend_from_slice(&flavor.to_be_bytes());
+    out.extend_from_slice(&(n as u16).to_be_bytes());
+    out.extend_from_slice(&(pow * 16).to_be_bytes());
+    out.extend_from_slice(&sel.to_be_bytes());
+    out.extend_from_slice(&((n as u16) * 16 - pow * 16).to_be_bytes());
+    let mut offset = 12 + n * 16;
+    let mut body = Vec::new();
+    for (tag, sum, data) in &tables {
+        out.extend_from_slice(tag);
+        out.extend_from_slice(&sum.to_be_bytes());
+        out.extend_from_slice(&(offset as u32).to_be_bytes());
+        out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+        body.extend_from_slice(data);
+        while body.len() % 4 != 0 {
+            body.push(0);
+        }
+        offset = 12 + n * 16 + body.len();
+    }
+    out.extend_from_slice(&body);
+    Ok(out)
 }
 
 // ---------------------------------------------------------------------------------------

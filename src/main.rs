@@ -1,1 +1,81 @@
-fn main() {}
+// No console window for the desktop app on Windows (release builds)
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod app;
+
+use maglabel3d::{export, font::LabelFont, geometry::build_label, params::Params, readouts::readouts};
+
+fn usage() -> ! {
+    eprintln!(
+        "MagLabel 3D {}\n\nUsage:\n  maglabel3d                         open the app\n  maglabel3d --export <params.json> <out-stem>\n                                     build a label headless and write <out-stem>.3mf,\n                                     <out-stem>.stl and <out-stem>.json (read-outs)",
+        env!("CARGO_PKG_VERSION")
+    );
+    std::process::exit(2)
+}
+
+/// `--export params.json stem`: for scripted use and CI smoke tests.
+fn headless_export(params_path: &str, stem: &str) -> Result<(), String> {
+    let text = std::fs::read_to_string(params_path).map_err(|e| format!("{params_path}: {e}"))?;
+    let json: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("{params_path}: {e}"))?;
+    let p = Params::from_overrides(&json)?;
+    let font = LabelFont::bundled(p.font_index).ok_or("unknown font index")?;
+    let model = build_label(&p, &font)?;
+    std::fs::write(format!("{stem}.3mf"), export::threemf_bytes(&model, &p)?).map_err(|e| e.to_string())?;
+    std::fs::write(format!("{stem}.stl"), export::combined_stl(&model)).map_err(|e| e.to_string())?;
+    let r = readouts(&p, &model);
+    let summary = serde_json::json!({
+        "status": r.status, "tris": r.tris, "dims": r.dims, "guide": r.guide, "legend": r.legend,
+        "baseThickness": r.base_thickness, "magCount": r.mag_count, "clamped": r.clamped,
+        "watertight": model.watertight(),
+    });
+    std::fs::write(format!("{stem}.json"), serde_json::to_string_pretty(&summary).unwrap()).map_err(|e| e.to_string())?;
+    if !model.watertight() {
+        return Err(format!("model has {} open edges", model.open_edges()));
+    }
+    Ok(())
+}
+
+fn options(renderer: eframe::Renderer) -> eframe::NativeOptions {
+    let mut viewport = eframe::egui::ViewportBuilder::default()
+        .with_title("MagLabel 3D")
+        .with_inner_size([1440.0, 900.0])
+        .with_min_inner_size([900.0, 600.0])
+        .with_app_id("maglabel3d");
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png")) {
+        viewport = viewport.with_icon(icon);
+    }
+    eframe::NativeOptions { viewport, renderer, centered: true, ..Default::default() }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    match args.get(1).map(String::as_str) {
+        Some("--export") => {
+            let (Some(p), Some(stem)) = (args.get(2), args.get(3)) else { usage() };
+            if let Err(e) = headless_export(p, stem) {
+                eprintln!("export failed: {e}");
+                std::process::exit(1);
+            }
+            return;
+        }
+        Some("--help" | "-h") => usage(),
+        Some("--version" | "-V") => {
+            println!("maglabel3d {}", env!("CARGO_PKG_VERSION"));
+            return;
+        }
+        _ => {}
+    }
+
+    // wgpu first (Vulkan / DX12 / Metal / GL). If no GPU adapter can be created, fall back to
+    // OpenGL for the UI: the app still works, and the viewport explains the preview is off.
+    let run = |renderer| {
+        eframe::run_native("MagLabel 3D", options(renderer), Box::new(|cc| Ok(Box::new(app::MagLabelApp::new(cc)))))
+    };
+    if let Err(e) = run(eframe::Renderer::Wgpu) {
+        eprintln!("wgpu renderer unavailable ({e}); falling back to OpenGL without the 3D preview");
+        if let Err(e) = run(eframe::Renderer::Glow) {
+            eprintln!("could not open a window: {e}");
+            std::process::exit(1);
+        }
+    }
+}

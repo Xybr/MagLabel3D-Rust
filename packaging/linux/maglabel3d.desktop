@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MagLabel 3D
+Comment=Parametric embedded-magnet label generator
+Exec=maglabel3d
+Icon=maglabel3d
+Terminal=false
+Categories=Graphics;3DGraphics;Engineering;
+StartupWMClass=maglabel3d

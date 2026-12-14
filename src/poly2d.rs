@@ -84,7 +84,7 @@ pub fn rounded_rect(width: f64, height: f64, radius: f64) -> Ring {
     const SEG: usize = 48;
     let h = std::f64::consts::FRAC_PI_2;
     let mut pts: Ring = Vec::with_capacity(4 * (SEG + 1));
-    let mut push = |p: [f64; 2], pts: &mut Ring| {
+    let push = |p: [f64; 2], pts: &mut Ring| {
         if let Some(last) = pts.last() {
             if (last[0] - p[0]).abs() < 1e-12 && (last[1] - p[1]).abs() < 1e-12 {
                 return;
