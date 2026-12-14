@@ -127,7 +127,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           cargo about generate --frozen --fail -o "$RUNNER_TEMP/third-party.txt" about.hbs
-          diff -u THIRD-PARTY-LICENSES.txt "$RUNNER_TEMP/third-party.txt"
+          # some crates ship licence files with CRLF line ends; the repo stores LF
+          diff -u --strip-trailing-cr THIRD-PARTY-LICENSES.txt "$RUNNER_TEMP/third-party.txt"
 
       - name: Install cargo-deb
         if: runner.os == 'Linux'
