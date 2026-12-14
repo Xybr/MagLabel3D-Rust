@@ -1,0 +1,4 @@
+target/
+*.3mf
+*.stl
+.DS_Store

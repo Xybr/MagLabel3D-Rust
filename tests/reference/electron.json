@@ -1,0 +1,3976 @@
+{
+ "default": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "4,056 tris",
+   "dims": "78.1 × 17.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 4056,
+    "volume": 4705.690857229153,
+    "area": 4878.705211084223,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1420,
+    "volume": 4455.39201255155,
+    "area": 4105.101046558237,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.29884467761565,
+    "area": 773.6041645259643,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     3.5999999046325684
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 720,
+     "triangles": 1420,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "default__M3_12mm_multicolor.3mf",
+   "default__M3_12mm_combined.stl",
+   "default__M3_12mm_base_plate.stl",
+   "default__M3_12mm_letters.stl"
+  ]
+ },
+ "flush": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "6,722 tris",
+   "dims": "78.1 × 17.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "4.8 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 6722,
+    "volume": 6110.880262936818,
+    "area": 5458.979243554513,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 4086,
+    "volume": 5860.5814182592,
+    "area": 4685.375079028527,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.800000190734863
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.29884467761565,
+    "area": 773.6041645259643,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     3.5999999046325684
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 2053,
+     "triangles": 4086,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "flush__M3_12mm_multicolor.3mf",
+   "flush__M3_12mm_combined.stl",
+   "flush__M3_12mm_base_plate.stl",
+   "flush__M3_12mm_letters.stl"
+  ]
+ },
+ "italic_slant_plate": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "4,056 tris",
+   "dims": "78.1 × 17.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 4056,
+    "volume": 4705.6908764881755,
+    "area": 4887.480997942396,
+    "min": [
+     -40.35265350341797,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     40.35265350341797,
+     8.885000228881836,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1420,
+    "volume": 4455.39202916814,
+    "area": 4107.567067891334,
+    "min": [
+     -40.35265350341797,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     40.35265350341797,
+     8.885000228881836,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.2988473200567,
+    "area": 779.9139300510325,
+    "min": [
+     -33.94285583496094,
+     -4.385745048522949,
+     3.5999999046325684
+    ],
+    "max": [
+     33.093441009521484,
+     4.385745048522949,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 720,
+     "triangles": 1420,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "italic_slant_plate__M3_12mm_multicolor.3mf",
+   "italic_slant_plate__M3_12mm_combined.stl",
+   "italic_slant_plate__M3_12mm_base_plate.stl",
+   "italic_slant_plate__M3_12mm_letters.stl"
+  ]
+ },
+ "italic_upright_plate": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "4,056 tris",
+   "dims": "79.3 × 17.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 4056,
+    "volume": 4785.016103228115,
+    "area": 4941.079980950884,
+    "min": [
+     -39.654998779296875,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.654998779296875,
+     8.885000228881836,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1420,
+    "volume": 4534.717220246938,
+    "area": 4158.09858000062,
+    "min": [
+     -39.654998779296875,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.654998779296875,
+     8.885000228881836,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.298882981194,
+    "area": 782.9814009502413,
+    "min": [
+     -33.65690612792969,
+     -4.385745048522949,
+     3.5999999046325684
+    ],
+    "max": [
+     33.65690612792969,
+     4.385745048522949,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 720,
+     "triangles": 1420,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "italic_upright_plate__M3_12mm_multicolor.3mf",
+   "italic_upright_plate__M3_12mm_combined.stl",
+   "italic_upright_plate__M3_12mm_base_plate.stl",
+   "italic_upright_plate__M3_12mm_letters.stl"
+  ]
+ },
+ "inserted_press": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "4,064 tris",
+   "dims": "78.1 × 17.8 × 4.4 mm",
+   "guide": [
+    "• No pause needed: press magnets into the rear pockets after printing",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Rear (Press)",
+   "baseThickness": "3.2 mm",
+   "magCount": "Auto (4)",
+   "clamped": false
+  },
+  "parts": {
+   "combined": {
+    "tris": 4064,
+    "volume": 4233.859162590436,
+    "area": 4343.1766919195525,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.400000095367432
+    ]
+   },
+   "base": {
+    "tris": 1428,
+    "volume": 3983.5603676427213,
+    "area": 3569.572598211747,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     3.200000047683716
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.2987949477157,
+    "area": 773.6040937078137,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     3.200000047683716
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     4.400000095367432
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 716,
+     "triangles": 1428,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "inserted_press__M3_12mm_multicolor.3mf",
+   "inserted_press__M3_12mm_combined.stl",
+   "inserted_press__M3_12mm_base_plate.stl",
+   "inserted_press__M3_12mm_letters.stl"
+  ]
+ },
+ "inserted_glued_rect": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,464 tris",
+   "dims": "78.1 × 17.8 × 4.4 mm",
+   "guide": [
+    "• No pause needed: glue magnets into the rear pockets after printing",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "3× 15.0×5.0×1.6mm Bars · Rear (Glued)",
+   "baseThickness": "3.2 mm",
+   "magCount": "Auto (3)",
+   "clamped": false
+  },
+  "parts": {
+   "combined": {
+    "tris": 3464,
+    "volume": 4202.720116171684,
+    "area": 4364.482420960956,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.400000095367432
+    ]
+   },
+   "base": {
+    "tris": 828,
+    "volume": 3952.421321223969,
+    "area": 3590.878327253152,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     3.200000047683716
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.2987949477157,
+    "area": 773.6040937078137,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     3.200000047683716
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     4.400000095367432
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 416,
+     "triangles": 828,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "inserted_glued_rect__M3_12mm_multicolor.3mf",
+   "inserted_glued_rect__M3_12mm_combined.stl",
+   "inserted_glued_rect__M3_12mm_base_plate.stl",
+   "inserted_glued_rect__M3_12mm_letters.stl"
+  ]
+ },
+ "face_raised": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "5,620 tris",
+   "dims": "78.1 × 17.8 × 5.0 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base, Face & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.8 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 5620,
+    "volume": 4981.605515896801,
+    "area": 7451.327564289755,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     5
+    ]
+   },
+   "base": {
+    "tris": 2204,
+    "volume": 4035.1479423696387,
+    "area": 4249.800318986383,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     3.799999952316284
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.2987949477158,
+    "area": 773.6040937078137,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     3.799999952316284
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     5
+    ]
+   },
+   "face": {
+    "tris": 780,
+    "volume": 696.1587785794485,
+    "area": 2427.9231515955844,
+    "min": [
+     -37.834999084472656,
+     -7.684999942779541,
+     3.200000047683716
+    ],
+    "max": [
+     37.834999084472656,
+     7.684999942779541,
+     3.799999952316284
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#1E242BFF"
+    ],
+    [
+     "Face Layer",
+     "#F59E0BFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 1112,
+     "triangles": 2204,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 5,
+     "name": "Face_Layer",
+     "pindex": 2,
+     "vertices": 392,
+     "triangles": 780,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    5,
+    3
+   ]
+  },
+  "files": [
+   "face_raised__M3_12mm_multicolor.3mf",
+   "face_raised__M3_12mm_combined.stl",
+   "face_raised__M3_12mm_base_plate.stl",
+   "face_raised__M3_12mm_letters.stl",
+   "face_raised__M3_12mm_face_layer.stl"
+  ]
+ },
+ "face_flush": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "8,312 tris",
+   "dims": "78.1 × 17.8 × 4.2 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base, Face & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "4.2 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 8312,
+    "volume": 5283.135808828308,
+    "area": 7108.77431053472,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.199999809265137
+    ]
+   },
+   "base": {
+    "tris": 2204,
+    "volume": 4586.9770302488505,
+    "area": 4324.4117777190895,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4.199999809265137
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 125.14937260890747,
+    "area": 595.3843322796095,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     3.5999999046325684
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     4.199999809265137
+    ]
+   },
+   "face": {
+    "tris": 3472,
+    "volume": 571.0094059705415,
+    "area": 2188.9782005360576,
+    "min": [
+     -37.834999084472656,
+     -7.684999942779541,
+     3.5999999046325684
+    ],
+    "max": [
+     37.834999084472656,
+     7.684999942779541,
+     4.199999809265137
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#1E242BFF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 1112,
+     "triangles": 2204,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 5,
+     "name": "Face_Layer",
+     "pindex": 2,
+     "vertices": 1724,
+     "triangles": 3472,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    5,
+    3
+   ]
+  },
+  "files": [
+   "face_flush__M3_12mm_multicolor.3mf",
+   "face_flush__M3_12mm_combined.stl",
+   "face_flush__M3_12mm_base_plate.stl",
+   "face_flush__M3_12mm_letters.stl",
+   "face_flush__M3_12mm_face_layer.stl"
+  ]
+ },
+ "face_flush_deep": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "10,976 tris",
+   "dims": "78.1 × 17.8 × 5.0 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base, Face & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "5.0 mm",
+   "magCount": "Auto (4)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 10976,
+    "volume": 6386.794671964497,
+    "area": 7670.052462686996,
+    "min": [
+     -39.891448974609375,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.891448974609375,
+     8.885000228881836,
+     5
+    ]
+   },
+   "base": {
+    "tris": 4868,
+    "volume": 5714.251302433718,
+    "area": 4739.121493361526,
+    "min": [
+     -39.891448974609375,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.891448974609375,
+     8.885000228881836,
+     5
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 292.01527333598466,
+    "area": 836.7292246312751,
+    "min": [
+     -33.63545227050781,
+     -4.385745048522949,
+     3.5999999046325684
+    ],
+    "max": [
+     33.054622650146484,
+     4.385745048522949,
+     5
+    ]
+   },
+   "face": {
+    "tris": 3472,
+    "volume": 380.52809619474556,
+    "area": 2094.2017446941827,
+    "min": [
+     -38.667911529541016,
+     -7.684999942779541,
+     4.599999904632568
+    ],
+    "max": [
+     38.667911529541016,
+     7.684999942779541,
+     5
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#1E242BFF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 2444,
+     "triangles": 4868,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 5,
+     "name": "Face_Layer",
+     "pindex": 2,
+     "vertices": 1724,
+     "triangles": 3472,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    5,
+    3
+   ]
+  },
+  "files": [
+   "face_flush_deep__M3_12mm_multicolor.3mf",
+   "face_flush_deep__M3_12mm_combined.stl",
+   "face_flush_deep__M3_12mm_base_plate.stl",
+   "face_flush_deep__M3_12mm_letters.stl",
+   "face_flush_deep__M3_12mm_face_layer.stl"
+  ]
+ },
+ "rim_flush": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "4,100 tris",
+   "dims": "33.0 × 17.5 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "1× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "4.8 mm",
+   "magCount": "Auto (1)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 4100,
+    "volume": 2609.352677370584,
+    "area": 2718.4781122308577,
+    "min": [
+     -16.485000610351562,
+     -8.765000343322754,
+     0
+    ],
+    "max": [
+     16.485000610351562,
+     8.765000343322754,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 2132,
+    "volume": 2356.3129419361035,
+    "area": 1917.9309286048087,
+    "min": [
+     -16.485000610351562,
+     -8.765000343322754,
+     0
+    ],
+    "max": [
+     16.485000610351562,
+     8.765000343322754,
+     4.800000190734863
+    ]
+   },
+   "text": {
+    "tris": 1968,
+    "volume": 253.0397354344842,
+    "area": 800.5471836260617,
+    "min": [
+     -16.485000610351562,
+     -8.765000343322754,
+     3.5999999046325684
+    ],
+    "max": [
+     16.485000610351562,
+     8.765000343322754,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 1070,
+     "triangles": 2132,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 988,
+     "triangles": 1968,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "rim_flush__RIM_multicolor.3mf",
+   "rim_flush__RIM_combined.stl",
+   "rim_flush__RIM_base_plate.stl",
+   "rim_flush__RIM_letters.stl"
+  ]
+ },
+ "rim_raised_no_magnets": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "6,360 tris",
+   "dims": "49.4 × 20.3 × 4.4 mm",
+   "guide": [
+    "• No pause needed",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "Magnets Disabled",
+   "baseThickness": "3.2 mm",
+   "magCount": "Auto (1)",
+   "clamped": false
+  },
+  "parts": {
+   "combined": {
+    "tris": 6360,
+    "volume": 3533.851384764577,
+    "area": 3562.7955158544996,
+    "min": [
+     -24.684999465942383,
+     -10.140000343322754,
+     0
+    ],
+    "max": [
+     24.684999465942383,
+     10.140000343322754,
+     4.400000095367432
+    ]
+   },
+   "base": {
+    "tris": 780,
+    "volume": 3179.177328240364,
+    "area": 2416.261692473009,
+    "min": [
+     -24.684999465942383,
+     -10.140000343322754,
+     0
+    ],
+    "max": [
+     24.684999465942383,
+     10.140000343322754,
+     3.200000047683716
+    ]
+   },
+   "text": {
+    "tris": 5580,
+    "volume": 354.6740565242006,
+    "area": 1146.5338233815114,
+    "min": [
+     -24.684999465942383,
+     -10.140000343322754,
+     3.200000047683716
+    ],
+    "max": [
+     24.684999465942383,
+     10.140000343322754,
+     4.400000095367432
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 392,
+     "triangles": 780,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 2800,
+     "triangles": 5580,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "rim_raised_no_magnets__Spices_multicolor.3mf",
+   "rim_raised_no_magnets__Spices_combined.stl",
+   "rim_raised_no_magnets__Spices_base_plate.stl",
+   "rim_raised_no_magnets__Spices_letters.stl"
+  ]
+ },
+ "multiline_pacifico": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "8,688 tris",
+   "dims": "43.2 × 30.9 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "2× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (2)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 8688,
+    "volume": 4778.93815979014,
+    "area": 4393.394219735663,
+    "min": [
+     -21.610000610351562,
+     -15.425000190734863,
+     0
+    ],
+    "max": [
+     21.610000610351562,
+     15.425000190734863,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1100,
+    "volume": 4516.646978407777,
+    "area": 3503.197658352443,
+    "min": [
+     -21.610000610351562,
+     -15.425000190734863,
+     0
+    ],
+    "max": [
+     21.610000610351562,
+     15.425000190734863,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 7588,
+    "volume": 262.2911813823867,
+    "area": 890.1965613832266,
+    "min": [
+     -15.610000610351562,
+     -10.924999237060547,
+     3.5999999046325684
+    ],
+    "max": [
+     15.610000610351562,
+     10.924999237060547,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 556,
+     "triangles": 1100,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 3780,
+     "triangles": 7588,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "multiline_pacifico__Hello_World_multicolor.3mf",
+   "multiline_pacifico__Hello_World_combined.stl",
+   "multiline_pacifico__Hello_World_base_plate.stl",
+   "multiline_pacifico__Hello_World_letters.stl"
+  ]
+ },
+ "manual_count_lobster": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "5,536 tris",
+   "dims": "65.7 × 18.3 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "3× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "3× Manual",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 5536,
+    "volume": 4125.882232341449,
+    "area": 4207.54113229623,
+    "min": [
+     -32.82500076293945,
+     -9.140000343322754,
+     0
+    ],
+    "max": [
+     32.82500076293945,
+     9.140000343322754,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1260,
+    "volume": 3909.161170209445,
+    "area": 3476.2925087597364,
+    "min": [
+     -32.82500076293945,
+     -9.140000343322754,
+     0
+    ],
+    "max": [
+     32.82500076293945,
+     9.140000343322754,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 4276,
+    "volume": 216.72106213200618,
+    "area": 731.2486235364815,
+    "min": [
+     -26.82400131225586,
+     -4.638000011444092,
+     3.5999999046325684
+    ],
+    "max": [
+     26.82400131225586,
+     4.638000011444092,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 638,
+     "triangles": 1260,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 2146,
+     "triangles": 4276,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "manual_count_lobster__Screws_M4_multicolor.3mf",
+   "manual_count_lobster__Screws_M4_combined.stl",
+   "manual_count_lobster__Screws_M4_base_plate.stl",
+   "manual_count_lobster__Screws_M4_letters.stl"
+  ]
+ },
+ "manual_swaps_face": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "5,620 tris",
+   "dims": "78.1 × 17.8 × 5.2 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Face Colour: Change filament before Layer 18 (Z = 3.60 mm)",
+    "• Text Colour: Change back to Base filament before Layer 21 (Z = 4.20 mm)",
+    "• Note: the Edge Border prints in the face colour too (whole layers change)"
+   ],
+   "legend": "4× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "4.0 mm",
+   "magCount": "Auto (4)",
+   "clamped": false
+  },
+  "parts": {
+   "combined": {
+    "tris": 5620,
+    "volume": 5257.520174564473,
+    "area": 7488.633245073886,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     5.199999809265137
+    ]
+   },
+   "base": {
+    "tris": 2204,
+    "volume": 4311.062650767183,
+    "area": 4287.106070588687,
+    "min": [
+     -39.03499984741211,
+     -8.885000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     8.885000228881836,
+     4
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.2987452178154,
+    "area": 773.6040228896597,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     4
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     5.199999809265137
+    ]
+   },
+   "face": {
+    "tris": 780,
+    "volume": 696.1587785794496,
+    "area": 2427.9231515955844,
+    "min": [
+     -37.834999084472656,
+     -7.684999942779541,
+     3.4000000953674316
+    ],
+    "max": [
+     37.834999084472656,
+     7.684999942779541,
+     4
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#1E242BFF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 1112,
+     "triangles": 2204,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 5,
+     "name": "Face_Layer",
+     "pindex": 2,
+     "vertices": 392,
+     "triangles": 780,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    5,
+    3
+   ]
+  },
+  "files": [
+   "manual_swaps_face__M3_12mm_multicolor.3mf",
+   "manual_swaps_face__M3_12mm_combined.stl",
+   "manual_swaps_face__M3_12mm_base_plate.stl",
+   "manual_swaps_face__M3_12mm_letters.stl",
+   "manual_swaps_face__M3_12mm_face_layer.stl"
+  ]
+ },
+ "big_rect_magnets": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,440 tris",
+   "dims": "78.1 × 24.8 × 5.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 21 (Z = 4.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "2× 20.0×10.0×3.0mm Bars · Embedded",
+   "baseThickness": "4.6 mm",
+   "magCount": "Auto (2)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3440,
+    "volume": 7592.080583030061,
+    "area": 6723.132469304004,
+    "min": [
+     -39.03499984741211,
+     -12.385000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     12.385000228881836,
+     5.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 804,
+    "volume": 7341.781738352444,
+    "area": 5949.528304778018,
+    "min": [
+     -39.03499984741211,
+     -12.385000228881836,
+     0
+    ],
+    "max": [
+     39.03499984741211,
+     12.385000228881836,
+     4.599999904632568
+    ]
+   },
+   "text": {
+    "tris": 2636,
+    "volume": 250.29884467761565,
+    "area": 773.6041645259643,
+    "min": [
+     -33.035545349121094,
+     -4.385745048522949,
+     4.599999904632568
+    ],
+    "max": [
+     33.035545349121094,
+     4.385745048522949,
+     5.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 408,
+     "triangles": 804,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1332,
+     "triangles": 2636,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "big_rect_magnets__M3_12mm_multicolor.3mf",
+   "big_rect_magnets__M3_12mm_combined.stl",
+   "big_rect_magnets__M3_12mm_base_plate.stl",
+   "big_rect_magnets__M3_12mm_letters.stl"
+  ]
+ },
+ "empty_text_rim": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "2,508 tris",
+   "dims": "36.0 × 21.0 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "1× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (1)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 2508,
+    "volume": 2717.312377947797,
+    "area": 2561.3810615644456,
+    "min": [
+     -18,
+     -10.5,
+     0
+    ],
+    "max": [
+     18,
+     10.5,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 940,
+    "volume": 2566.001513631381,
+    "area": 2057.0067552827772,
+    "min": [
+     -18,
+     -10.5,
+     0
+    ],
+    "max": [
+     18,
+     10.5,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1568,
+    "volume": 151.31086431641612,
+    "area": 504.3743062816875,
+    "min": [
+     -18,
+     -10.5,
+     3.5999999046325684
+    ],
+    "max": [
+     18,
+     10.5,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 474,
+     "triangles": 940,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 784,
+     "triangles": 1568,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "empty_text_rim__maglabel_multicolor.3mf",
+   "empty_text_rim__maglabel_combined.stl",
+   "empty_text_rim__maglabel_base_plate.stl",
+   "empty_text_rim__maglabel_letters.stl"
+  ]
+ },
+ "font00": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,800 tris",
+   "dims": "114.1 × 20.2 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3800,
+    "volume": 7927.910073903593,
+    "area": 7812.037029590767,
+    "min": [
+     -57.064998626708984,
+     -10.104999542236328,
+     0
+    ],
+    "max": [
+     57.064998626708984,
+     10.104999542236328,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 7509.203884280716,
+    "area": 6558.053116487055,
+    "min": [
+     -57.064998626708984,
+     -10.104999542236328,
+     0
+    ],
+    "max": [
+     57.064998626708984,
+     10.104999542236328,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2060,
+    "volume": 418.706189622914,
+    "area": 1253.9839131036977,
+    "min": [
+     -51.06366729736328,
+     -5.6070146560668945,
+     3.5999999046325684
+    ],
+    "max": [
+     51.06366729736328,
+     5.6070146560668945,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1042,
+     "triangles": 2060,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font00__AVATAR_Wy_To_42_multicolor.3mf",
+   "font00__AVATAR_Wy_To_42_combined.stl",
+   "font00__AVATAR_Wy_To_42_base_plate.stl",
+   "font00__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font01": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,868 tris",
+   "dims": "127.6 × 20.3 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3868,
+    "volume": 9018.5716499213,
+    "area": 8609.0770186136,
+    "min": [
+     -63.814998626708984,
+     -10.170000076293945,
+     0
+    ],
+    "max": [
+     63.814998626708984,
+     10.170000076293945,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8551.141092264997,
+    "area": 7235.0431912276845,
+    "min": [
+     -63.814998626708984,
+     -10.170000076293945,
+     0
+    ],
+    "max": [
+     63.814998626708984,
+     10.170000076293945,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2128,
+    "volume": 467.43055765626514,
+    "area": 1374.0338273859106,
+    "min": [
+     -57.81367111206055,
+     -5.671875,
+     3.5999999046325684
+    ],
+    "max": [
+     57.81367111206055,
+     5.671875,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1076,
+     "triangles": 2128,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font01__AVATAR_Wy_To_42_multicolor.3mf",
+   "font01__AVATAR_Wy_To_42_combined.stl",
+   "font01__AVATAR_Wy_To_42_base_plate.stl",
+   "font01__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font02": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,588 tris",
+   "dims": "134.8 × 20.0 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3588,
+    "volume": 9474.621227606967,
+    "area": 8995.346309339697,
+    "min": [
+     -67.3949966430664,
+     -10,
+     0
+    ],
+    "max": [
+     67.3949966430664,
+     10,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8910.441706628153,
+    "area": 7483.7586685704855,
+    "min": [
+     -67.3949966430664,
+     -10,
+     0
+    ],
+    "max": [
+     67.3949966430664,
+     10,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1848,
+    "volume": 564.179520978833,
+    "area": 1511.5876407692294,
+    "min": [
+     -61.395999908447266,
+     -5.501999855041504,
+     3.5999999046325684
+    ],
+    "max": [
+     61.395999908447266,
+     5.501999855041504,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 938,
+     "triangles": 1848,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font02__AVATAR_Wy_To_42_multicolor.3mf",
+   "font02__AVATAR_Wy_To_42_combined.stl",
+   "font02__AVATAR_Wy_To_42_base_plate.stl",
+   "font02__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font03": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,296 tris",
+   "dims": "99.7 × 20.9 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "5× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (5)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3296,
+    "volume": 7308.1652958504965,
+    "area": 7209.362466421281,
+    "min": [
+     -49.86000061035156,
+     -10.4350004196167,
+     0
+    ],
+    "max": [
+     49.86000061035156,
+     10.4350004196167,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1580,
+    "volume": 6825.493334294672,
+    "area": 5839.6190023984755,
+    "min": [
+     -49.86000061035156,
+     -10.4350004196167,
+     0
+    ],
+    "max": [
+     49.86000061035156,
+     10.4350004196167,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1716,
+    "volume": 482.6719615558207,
+    "area": 1369.743464022822,
+    "min": [
+     -43.858001708984375,
+     -5.934000015258789,
+     3.5999999046325684
+    ],
+    "max": [
+     43.858001708984375,
+     5.934000015258789,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 802,
+     "triangles": 1580,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 870,
+     "triangles": 1716,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font03__AVATAR_Wy_To_42_multicolor.3mf",
+   "font03__AVATAR_Wy_To_42_combined.stl",
+   "font03__AVATAR_Wy_To_42_base_plate.stl",
+   "font03__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font04": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,332 tris",
+   "dims": "124.4 × 20.0 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3332,
+    "volume": 8543.016938585657,
+    "area": 8174.553919171292,
+    "min": [
+     -62.20000076293945,
+     -10.020000457763672,
+     0
+    ],
+    "max": [
+     62.20000076293945,
+     10.020000457763672,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8180.276159425398,
+    "area": 7003.5910520206435,
+    "min": [
+     -62.20000076293945,
+     -10.020000457763672,
+     0
+    ],
+    "max": [
+     62.20000076293945,
+     10.020000457763672,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1592,
+    "volume": 362.7407791602656,
+    "area": 1170.9628671506596,
+    "min": [
+     -56.20000076293945,
+     -5.519999980926514,
+     3.5999999046325684
+    ],
+    "max": [
+     56.20000076293945,
+     5.519999980926514,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 810,
+     "triangles": 1592,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font04__AVATAR_Wy_To_42_multicolor.3mf",
+   "font04__AVATAR_Wy_To_42_combined.stl",
+   "font04__AVATAR_Wy_To_42_base_plate.stl",
+   "font04__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font05": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,884 tris",
+   "dims": "114.1 × 20.0 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3884,
+    "volume": 7826.262813075526,
+    "area": 7796.702189982156,
+    "min": [
+     -57.040000915527344,
+     -9.984999656677246,
+     0
+    ],
+    "max": [
+     57.040000915527344,
+     9.984999656677246,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 7407.0013261751965,
+    "area": 6499.185875519665,
+    "min": [
+     -57.040000915527344,
+     -9.984999656677246,
+     0
+    ],
+    "max": [
+     57.040000915527344,
+     9.984999656677246,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2144,
+    "volume": 419.26148690034046,
+    "area": 1297.5163144624707,
+    "min": [
+     -51.040000915527344,
+     -5.484000205993652,
+     3.5999999046325684
+    ],
+    "max": [
+     51.040000915527344,
+     5.484000205993652,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1084,
+     "triangles": 2144,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font05__AVATAR_Wy_To_42_multicolor.3mf",
+   "font05__AVATAR_Wy_To_42_combined.stl",
+   "font05__AVATAR_Wy_To_42_base_plate.stl",
+   "font05__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font06": {
+  "readouts": {
+   "status": "Geometry Error",
+   "tris": "2,572 tris",
+   "dims": "56.6 × 17.6 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "3× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (3)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 2572,
+    "volume": 3378.0438228358307,
+    "area": 3678.0557092888757,
+    "min": [
+     -28.309999465942383,
+     -8.819999694824219,
+     0
+    ],
+    "max": [
+     28.309999465942383,
+     8.819999694824219,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1260,
+    "volume": 3184.462103343343,
+    "area": 3004.0578850465954,
+    "min": [
+     -28.309999465942383,
+     -8.819999694824219,
+     0
+    ],
+    "max": [
+     28.309999465942383,
+     8.819999694824219,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1312,
+    "volume": 193.58171949248649,
+    "area": 673.9978242422821,
+    "min": [
+     -22.312000274658203,
+     -4.320000171661377,
+     3.5999999046325684
+    ],
+    "max": [
+     22.312000274658203,
+     4.320000171661377,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 638,
+     "triangles": 1260,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 670,
+     "triangles": 1312,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font06__AVATAR_Wy_To_42_multicolor.3mf",
+   "font06__AVATAR_Wy_To_42_combined.stl",
+   "font06__AVATAR_Wy_To_42_base_plate.stl",
+   "font06__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font07": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,652 tris",
+   "dims": "132.4 × 19.9 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3652,
+    "volume": 9298.115935551492,
+    "area": 8915.970165787523,
+    "min": [
+     -66.22000122070312,
+     -9.960000038146973,
+     0
+    ],
+    "max": [
+     66.22000122070312,
+     9.960000038146973,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8703.09951679309,
+    "area": 7351.072475785982,
+    "min": [
+     -66.22000122070312,
+     -9.960000038146973,
+     0
+    ],
+    "max": [
+     66.22000122070312,
+     9.960000038146973,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1912,
+    "volume": 595.0164187584153,
+    "area": 1564.8976900015168,
+    "min": [
+     -60.220001220703125,
+     -5.460000038146973,
+     3.5999999046325684
+    ],
+    "max": [
+     60.220001220703125,
+     5.460000038146973,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 970,
+     "triangles": 1912,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font07__AVATAR_Wy_To_42_multicolor.3mf",
+   "font07__AVATAR_Wy_To_42_combined.stl",
+   "font07__AVATAR_Wy_To_42_base_plate.stl",
+   "font07__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font08": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,288 tris",
+   "dims": "124.8 × 21.1 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3288,
+    "volume": 9208.372113174073,
+    "area": 8715.768977923093,
+    "min": [
+     -62.404998779296875,
+     -10.5649995803833,
+     0
+    ],
+    "max": [
+     62.404998779296875,
+     10.5649995803833,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8699.608625353192,
+    "area": 7302.909139272692,
+    "min": [
+     -62.404998779296875,
+     -10.5649995803833,
+     0
+    ],
+    "max": [
+     62.404998779296875,
+     10.5649995803833,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1548,
+    "volume": 508.76348782088513,
+    "area": 1412.859838650371,
+    "min": [
+     -56.40399932861328,
+     -6.065999984741211,
+     3.5999999046325684
+    ],
+    "max": [
+     56.40399932861328,
+     6.065999984741211,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 786,
+     "triangles": 1548,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font08__AVATAR_Wy_To_42_multicolor.3mf",
+   "font08__AVATAR_Wy_To_42_combined.stl",
+   "font08__AVATAR_Wy_To_42_base_plate.stl",
+   "font08__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font09": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "3,428 tris",
+   "dims": "124.9 × 20.2 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 3428,
+    "volume": 8715.239123394438,
+    "area": 8330.93340129687,
+    "min": [
+     -62.45000076293945,
+     -10.100000381469727,
+     0
+    ],
+    "max": [
+     62.45000076293945,
+     10.100000381469727,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8288.290482576855,
+    "area": 7068.351028298832,
+    "min": [
+     -62.45000076293945,
+     -10.100000381469727,
+     0
+    ],
+    "max": [
+     62.45000076293945,
+     10.100000381469727,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 1688,
+    "volume": 426.9486408175922,
+    "area": 1262.5823729980725,
+    "min": [
+     -56.45199966430664,
+     -5.5980000495910645,
+     3.5999999046325684
+    ],
+    "max": [
+     56.45199966430664,
+     5.5980000495910645,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 858,
+     "triangles": 1688,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font09__AVATAR_Wy_To_42_multicolor.3mf",
+   "font09__AVATAR_Wy_To_42_combined.stl",
+   "font09__AVATAR_Wy_To_42_base_plate.stl",
+   "font09__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font10": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "4,292 tris",
+   "dims": "117.3 × 19.7 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 4292,
+    "volume": 7979.278981611243,
+    "area": 7875.494344063398,
+    "min": [
+     -58.650001525878906,
+     -9.864999771118164,
+     0
+    ],
+    "max": [
+     58.650001525878906,
+     9.864999771118164,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 7537.146518594902,
+    "area": 6592.944763095983,
+    "min": [
+     -58.650001525878906,
+     -9.864999771118164,
+     0
+    ],
+    "max": [
+     58.650001525878906,
+     9.864999771118164,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 2552,
+    "volume": 442.1324630163358,
+    "area": 1282.5495809674374,
+    "min": [
+     -52.64800262451172,
+     -5.36400032043457,
+     3.5999999046325684
+    ],
+    "max": [
+     52.64800262451172,
+     5.36400032043457,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 1288,
+     "triangles": 2552,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font10__AVATAR_Wy_To_42_multicolor.3mf",
+   "font10__AVATAR_Wy_To_42_combined.stl",
+   "font10__AVATAR_Wy_To_42_base_plate.stl",
+   "font10__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font11": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "6,364 tris",
+   "dims": "122.6 × 19.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 6364,
+    "volume": 8460.510299019681,
+    "area": 8232.975511771469,
+    "min": [
+     -61.29999923706055,
+     -9.920000076293945,
+     0
+    ],
+    "max": [
+     61.29999923706055,
+     9.920000076293945,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 7962.1445150643,
+    "area": 6868.006757923873,
+    "min": [
+     -61.29999923706055,
+     -9.920000076293945,
+     0
+    ],
+    "max": [
+     61.29999923706055,
+     9.920000076293945,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 4624,
+    "volume": 498.3657839554024,
+    "area": 1364.9687538476146,
+    "min": [
+     -55.29999923706055,
+     -5.417999744415283,
+     3.5999999046325684
+    ],
+    "max": [
+     55.29999923706055,
+     5.417999744415283,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 2324,
+     "triangles": 4624,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font11__AVATAR_Wy_To_42_multicolor.3mf",
+   "font11__AVATAR_Wy_To_42_combined.stl",
+   "font11__AVATAR_Wy_To_42_base_plate.stl",
+   "font11__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font12": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "6,332 tris",
+   "dims": "119.7 × 21.3 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 6332,
+    "volume": 8700.613337517005,
+    "area": 8245.978110999238,
+    "min": [
+     -59.82500076293945,
+     -10.625,
+     0
+    ],
+    "max": [
+     59.82500076293945,
+     10.625,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 8358.78718082404,
+    "area": 7077.275841482779,
+    "min": [
+     -59.82500076293945,
+     -10.625,
+     0
+    ],
+    "max": [
+     59.82500076293945,
+     10.625,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 4592,
+    "volume": 341.8261566929964,
+    "area": 1168.7022695164994,
+    "min": [
+     -53.82550048828125,
+     -6.125999927520752,
+     3.5999999046325684
+    ],
+    "max": [
+     53.82550048828125,
+     6.125999927520752,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 2308,
+     "triangles": 4592,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font12__AVATAR_Wy_To_42_multicolor.3mf",
+   "font12__AVATAR_Wy_To_42_combined.stl",
+   "font12__AVATAR_Wy_To_42_base_plate.stl",
+   "font12__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font13": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "5,852 tris",
+   "dims": "115.7 × 19.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 5852,
+    "volume": 7907.082363411002,
+    "area": 7858.523369239554,
+    "min": [
+     -57.8650016784668,
+     -9.899999618530273,
+     0
+    ],
+    "max": [
+     57.8650016784668,
+     9.899999618530273,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 7454.796390681965,
+    "area": 6536.394718605053,
+    "min": [
+     -57.8650016784668,
+     -9.899999618530273,
+     0
+    ],
+    "max": [
+     57.8650016784668,
+     9.899999618530273,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 4112,
+    "volume": 452.2859727290384,
+    "area": 1322.128650634503,
+    "min": [
+     -51.86640548706055,
+     -5.402339935302734,
+     3.5999999046325684
+    ],
+    "max": [
+     51.86640548706055,
+     5.402339935302734,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 2070,
+     "triangles": 4112,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font13__AVATAR_Wy_To_42_multicolor.3mf",
+   "font13__AVATAR_Wy_To_42_combined.stl",
+   "font13__AVATAR_Wy_To_42_base_plate.stl",
+   "font13__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font14": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "8,584 tris",
+   "dims": "109.7 × 21.0 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 8584,
+    "volume": 7908.768850452015,
+    "area": 7909.450080210578,
+    "min": [
+     -54.845001220703125,
+     -10.5,
+     0
+    ],
+    "max": [
+     54.845001220703125,
+     10.5,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 7498.126239042503,
+    "area": 6525.618908842748,
+    "min": [
+     -54.845001220703125,
+     -10.5,
+     0
+    ],
+    "max": [
+     54.845001220703125,
+     10.5,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 6844,
+    "volume": 410.6426114095381,
+    "area": 1383.8311713679036,
+    "min": [
+     -48.84400177001953,
+     -6,
+     3.5999999046325684
+    ],
+    "max": [
+     48.84400177001953,
+     6,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 3436,
+     "triangles": 6844,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font14__AVATAR_Wy_To_42_multicolor.3mf",
+   "font14__AVATAR_Wy_To_42_combined.stl",
+   "font14__AVATAR_Wy_To_42_base_plate.stl",
+   "font14__AVATAR_Wy_To_42_letters.stl"
+  ]
+ },
+ "font15": {
+  "readouts": {
+   "status": "Watertight Manifold",
+   "tris": "12,692 tris",
+   "dims": "129.0 × 24.8 × 4.8 mm",
+   "guide": [
+    "• Insert Magnets: Add Pause before Layer 16 (Z = 3.20 mm)",
+    "• Colours: assign Base & Text filaments; AMS changes them automatically"
+   ],
+   "legend": "6× Ø8.0×2.0mm Discs · Embedded",
+   "baseThickness": "3.6 mm",
+   "magCount": "Auto (6)",
+   "clamped": true
+  },
+  "parts": {
+   "combined": {
+    "tris": 12692,
+    "volume": 11294.030053052846,
+    "area": 10179.696343961745,
+    "min": [
+     -64.5199966430664,
+     -12.414999961853027,
+     0
+    ],
+    "max": [
+     64.5199966430664,
+     12.414999961853027,
+     4.800000190734863
+    ]
+   },
+   "base": {
+    "tris": 1740,
+    "volume": 10740.1890349237,
+    "area": 8493.660956133255,
+    "min": [
+     -64.5199966430664,
+     -12.414999961853027,
+     0
+    ],
+    "max": [
+     64.5199966430664,
+     12.414999961853027,
+     3.5999999046325684
+    ]
+   },
+   "text": {
+    "tris": 10952,
+    "volume": 553.8410181292032,
+    "area": 1686.0353878284814,
+    "min": [
+     -58.52199935913086,
+     -7.914000034332275,
+     3.5999999046325684
+    ],
+    "max": [
+     58.52199935913086,
+     7.914000034332275,
+     4.800000190734863
+    ]
+   }
+  },
+  "threemf": {
+   "files": [
+    "[Content_Types].xml",
+    "_rels/",
+    "_rels/.rels",
+    "3D/",
+    "3D/3dmodel.model"
+   ],
+   "colors": [
+    [
+     "Base Plate",
+     "#1E242BFF"
+    ],
+    [
+     "Label Text",
+     "#10B981FF"
+    ],
+    [
+     "Face Layer",
+     "#F8FAFCFF"
+    ]
+   ],
+   "objects": [
+    {
+     "id": 2,
+     "name": "Base_Plate",
+     "pindex": 0,
+     "vertices": 884,
+     "triangles": 1740,
+     "openEdges": 0
+    },
+    {
+     "id": 3,
+     "name": "Label_Text",
+     "pindex": 1,
+     "vertices": 5484,
+     "triangles": 10952,
+     "openEdges": 0
+    },
+    {
+     "id": 4,
+     "name": "MagLabel_Assembly",
+     "pindex": null,
+     "vertices": 0,
+     "triangles": 0,
+     "openEdges": 0
+    }
+   ],
+   "components": [
+    2,
+    3
+   ]
+  },
+  "files": [
+   "font15__AVATAR_Wy_To_42_multicolor.3mf",
+   "font15__AVATAR_Wy_To_42_combined.stl",
+   "font15__AVATAR_Wy_To_42_base_plate.stl",
+   "font15__AVATAR_Wy_To_42_letters.stl"
+  ]
+ }
+}
