@@ -44,7 +44,22 @@ fn options(renderer: eframe::Renderer) -> eframe::NativeOptions {
     if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png")) {
         viewport = viewport.with_icon(icon);
     }
-    eframe::NativeOptions { viewport, renderer, centered: true, ..Default::default() }
+    eframe::NativeOptions { viewport, renderer, centered: true, wgpu_options: wgpu_options(), ..Default::default() }
+}
+
+/// egui-wgpu's setup, except that the device asks only for limits the adapter has. egui-wgpu
+/// asks for wgpu's defaults, which some GPUs fall just short of (the Raspberry Pi 5's V3D
+/// allows 15 inter-stage shader variables, not 16) although the app needs far less.
+fn wgpu_options() -> eframe::egui_wgpu::WgpuConfiguration {
+    use eframe::egui_wgpu::{WgpuConfiguration, WgpuSetup, WgpuSetupCreateNew};
+    let mut setup = WgpuSetupCreateNew::without_display_handle();
+    let default_descriptor = setup.device_descriptor.clone();
+    setup.device_descriptor = std::sync::Arc::new(move |adapter| {
+        let mut desc = default_descriptor(adapter);
+        desc.required_limits = desc.required_limits.or_worse_values_from(&adapter.limits());
+        desc
+    });
+    WgpuConfiguration { wgpu_setup: WgpuSetup::CreateNew(setup), ..Default::default() }
 }
 
 fn main() {
