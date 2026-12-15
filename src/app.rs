@@ -80,6 +80,9 @@ pub struct MagLabelApp {
     /// MAGLABEL_SCREENSHOT=<file.bmp>: save the window once the label is shown, then quit.
     screenshot: Option<(std::path::PathBuf, u32)>,
     show_licenses: bool,
+    /// MAGLABEL_BENCH=orbit|idle[:frames]: time preview frames (orbiting, or unchanged), print, quit
+    bench: Option<(bool, u32, u32, Instant)>,
+    preview_px: [u32; 2],
 }
 
 /// Writes an egui screenshot as a 24-bit BMP.
@@ -155,6 +158,11 @@ impl MagLabelApp {
             viewport_aspect: 1.6,
             screenshot: std::env::var_os("MAGLABEL_SCREENSHOT").map(|p| (p.into(), 0)),
             show_licenses: std::env::var("MAGLABEL_VIEW").is_ok_and(|v| v.contains("licenses")),
+            bench: std::env::var("MAGLABEL_BENCH").ok().map(|m| {
+                let (mode, n) = m.split_once(':').unwrap_or((m.as_str(), "200"));
+                (mode == "orbit", n.parse().unwrap_or(200), 0, Instant::now())
+            }),
+            preview_px: [0, 0],
         }
     }
 
@@ -1038,6 +1046,7 @@ impl MagLabelApp {
         // 3D render
         let ppp = ui.ctx().pixels_per_point();
         let px = [(w * ppp).round() as u32, (h * ppp).round() as u32];
+        self.preview_px = px;
         let mut shown = false;
         let slice_z = self.slice_z().map(|z| z as f32);
         if let (Some(r), Some(rs)) = (self.renderer.as_mut(), frame.wgpu_render_state()) {
@@ -1229,6 +1238,23 @@ impl eframe::App for MagLabelApp {
                     }
                 }
             }
+        }
+        if let Some((orbit, n, frames, start)) = &mut self.bench {
+            if self.model.is_some() && matches!(self.status, BuildStatus::Ready) && self.dirty_since.is_none() {
+                if *frames == 10 {
+                    *start = Instant::now();
+                }
+                *frames += 1;
+                if *orbit {
+                    self.camera.orbit(3.0, 0.0, 900.0);
+                }
+                if *frames == 10 + *n {
+                    let ms = start.elapsed().as_secs_f64() * 1000.0 / *n as f64;
+                    eprintln!("bench {}: {ms:.1} ms/frame ({:.0} fps), viewport {:?} px", if *orbit { "orbit" } else { "idle" }, 1000.0 / ms, self.preview_px);
+                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            }
+            ui.ctx().request_repaint();
         }
         if let Some((path, frames)) = &mut self.screenshot {
             if self.model.is_some() && matches!(self.status, BuildStatus::Ready) && self.dirty_since.is_none() {

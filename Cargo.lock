@@ -2022,6 +2022,7 @@ dependencies = [
  "flate2",
  "glam 0.34.3",
  "image",
+ "log",
  "rfd",
  "serde",
  "serde_json",
