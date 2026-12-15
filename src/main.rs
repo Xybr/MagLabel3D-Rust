@@ -73,6 +73,12 @@ fn wgpu_options(dx12_only: bool) -> eframe::egui_wgpu::WgpuConfiguration {
     let mut setup = WgpuSetupCreateNew::without_display_handle();
     if dx12_only {
         setup.instance_descriptor.backends = eframe::wgpu::Backends::DX12;
+    } else if cfg!(windows) {
+        // Skip Vulkan on Windows: DX12 is the better-supported backend there, and probing Vulkan
+        // without a Vulkan driver (e.g. Windows on ARM) logs loader errors before wgpu moves on.
+        // WGPU_BACKEND still overrides.
+        use eframe::wgpu::Backends;
+        setup.instance_descriptor.backends = Backends::from_env().unwrap_or(Backends::DX12 | Backends::GL);
     }
     let default_descriptor = setup.device_descriptor.clone();
     // MAGLABEL_ADAPTER=<part of a name> picks the graphics adapter, e.g. "Basic Render" for
@@ -141,7 +147,7 @@ fn main() {
         _ => {}
     }
 
-    // wgpu first (Vulkan / DX12 / Metal / GL). If no GPU adapter can be created, fall back to
+    // wgpu first (DX12 / GL on Windows; Vulkan / Metal / GL elsewhere). If no GPU adapter can be created, fall back to
     // OpenGL for the UI: the app still works, and the viewport explains the preview is off.
     let run = |renderer, dx12_only| {
         eframe::run_native("MagLabel 3D", options(renderer, dx12_only), Box::new(|cc| Ok(Box::new(app::MagLabelApp::new(cc)))))
