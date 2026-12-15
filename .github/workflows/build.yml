@@ -1,4 +1,5 @@
-# Builds MagLabel 3D for Windows, macOS (Apple silicon and Intel) and Linux (x64 and ARM64).
+# Builds MagLabel 3D for Windows (x64 and ARM64), macOS (Apple silicon and Intel) and Linux
+# (x64 and ARM64).
 # - Every push to main and every pull request: test, build and package; the packages are
 #   attached to the run as downloadable artifacts.
 # - Run it by hand from the Actions tab ("Run workflow") for the same.
@@ -29,6 +30,11 @@ jobs:
             target: x86_64-pc-windows-msvc
             name: windows-x64
             native: true
+          # Native ARM runner (free for public repositories), so tests and the smoke test run
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            name: windows-arm64
+            native: true
           - os: macos-latest
             target: aarch64-apple-darwin
             name: macos-arm64
@@ -53,6 +59,17 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+
+      - name: Install rustup (if the runner image lacks it)
+        if: runner.os == 'Windows'
+        run: |
+          if ! command -v rustup >/dev/null; then
+            arch=$([ "${{ matrix.name }}" = windows-arm64 ] && echo aarch64 || echo x86_64)
+            curl -sSfL -o "$RUNNER_TEMP/rustup-init.exe" \
+              "https://static.rust-lang.org/rustup/dist/$arch-pc-windows-msvc/rustup-init.exe"
+            "$RUNNER_TEMP/rustup-init.exe" -y --profile minimal --default-toolchain none
+            echo "$USERPROFILE\\.cargo\\bin" >> "$GITHUB_PATH"
+          fi
 
       - name: Install Rust
         run: |
