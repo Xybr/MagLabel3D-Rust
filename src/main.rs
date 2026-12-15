@@ -35,7 +35,9 @@ fn headless_export(params_path: &str, stem: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn options(renderer: eframe::Renderer) -> eframe::NativeOptions {
+/// `dx12_only`: the Windows retry, which lands on a DirectX 12 GPU or on WARP, Windows'
+/// software renderer, when the GPU picked first fails (e.g. in a Parallels VM).
+fn options(renderer: eframe::Renderer, dx12_only: bool) -> eframe::NativeOptions {
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_title("MagLabel 3D")
         .with_inner_size([1440.0, 900.0])
@@ -44,16 +46,34 @@ fn options(renderer: eframe::Renderer) -> eframe::NativeOptions {
     if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png")) {
         viewport = viewport.with_icon(icon);
     }
-    eframe::NativeOptions { viewport, renderer, centered: true, wgpu_options: wgpu_options(), ..Default::default() }
+    eframe::NativeOptions { viewport, renderer, centered: true, wgpu_options: wgpu_options(dx12_only), ..Default::default() }
 }
 
 /// egui-wgpu's setup, except that the device asks only for limits the adapter has. egui-wgpu
 /// asks for wgpu's defaults, which some GPUs fall just short of (the Raspberry Pi 5's V3D
 /// allows 15 inter-stage shader variables, not 16) although the app needs far less.
-fn wgpu_options() -> eframe::egui_wgpu::WgpuConfiguration {
+fn wgpu_options(dx12_only: bool) -> eframe::egui_wgpu::WgpuConfiguration {
     use eframe::egui_wgpu::{WgpuConfiguration, WgpuSetup, WgpuSetupCreateNew};
     let mut setup = WgpuSetupCreateNew::without_display_handle();
+    if dx12_only {
+        setup.instance_descriptor.backends = eframe::wgpu::Backends::DX12;
+    }
     let default_descriptor = setup.device_descriptor.clone();
+    // MAGLABEL_ADAPTER=<part of a name> picks the graphics adapter, e.g. "Basic Render" for
+    // Windows' software renderer (WARP) or "llvmpipe" on Linux.
+    if let (Ok(want), false) = (std::env::var("MAGLABEL_ADAPTER"), dx12_only) {
+        let want = want.to_lowercase();
+        setup.native_adapter_selector = Some(std::sync::Arc::new(move |adapters, _surface| {
+            adapters
+                .iter()
+                .find(|a| a.get_info().name.to_lowercase().contains(&want))
+                .cloned()
+                .ok_or_else(|| {
+                    let names: Vec<_> = adapters.iter().map(|a| format!("{:?}: {}", a.get_info().backend, a.get_info().name)).collect();
+                    format!("MAGLABEL_ADAPTER matches none of: {}", names.join(", "))
+                })
+        }));
+    }
     setup.device_descriptor = std::sync::Arc::new(move |adapter| {
         let mut desc = default_descriptor(adapter);
         desc.required_limits = desc.required_limits.or_worse_values_from(&adapter.limits());
@@ -87,12 +107,19 @@ fn main() {
 
     // wgpu first (Vulkan / DX12 / Metal / GL). If no GPU adapter can be created, fall back to
     // OpenGL for the UI: the app still works, and the viewport explains the preview is off.
-    let run = |renderer| {
-        eframe::run_native("MagLabel 3D", options(renderer), Box::new(|cc| Ok(Box::new(app::MagLabelApp::new(cc)))))
+    let run = |renderer, dx12_only| {
+        eframe::run_native("MagLabel 3D", options(renderer, dx12_only), Box::new(|cc| Ok(Box::new(app::MagLabelApp::new(cc)))))
     };
-    if let Err(e) = run(eframe::Renderer::Wgpu) {
+    let mut result = run(eframe::Renderer::Wgpu, false);
+    if let (Err(e), true) = (&result, cfg!(windows)) {
+        eprintln!("wgpu renderer unavailable ({e}); retrying with DirectX 12 only");
+        result = run(eframe::Renderer::Wgpu, true);
+    }
+    if let Err(e) = result {
         eprintln!("wgpu renderer unavailable ({e}); falling back to OpenGL without the 3D preview");
-        if let Err(e) = run(eframe::Renderer::Glow) {
+        // Shown in the viewport too: on Windows the app has no console to print to.
+        let _ = app::GPU_ERROR.set(e.to_string());
+        if let Err(e) = run(eframe::Renderer::Glow, false) {
             eprintln!("could not open a window: {e}");
             std::process::exit(1);
         }

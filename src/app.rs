@@ -49,6 +49,10 @@ enum BuildStatus {
     Error(String),
 }
 
+/// Why the wgpu renderer couldn't start, if it couldn't (set by main before the OpenGL
+/// fallback; shown in the viewport's "3D preview unavailable" box).
+pub static GPU_ERROR: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
 pub struct MagLabelApp {
     p: Params,
     custom_font: Option<LabelFont>,
@@ -1058,7 +1062,8 @@ impl MagLabelApp {
             }
         }
         if !shown {
-            let note = egui::Rect::from_center_size(rect.center(), Vec2::new(420.0, 110.0));
+            let reason = GPU_ERROR.get();
+            let note = egui::Rect::from_center_size(rect.center(), Vec2::new(440.0, if reason.is_some() { 165.0 } else { 110.0 }));
             ui.scope_builder(egui::UiBuilder::new().max_rect(note), |ui| {
                 egui::Frame::new()
                     .fill(AMBER.gamma_multiply(0.1))
@@ -1073,6 +1078,15 @@ impl MagLabelApp {
                                     .size(12.0)
                                     .color(Color32::from_rgb(0xfe, 0xf3, 0xc7)),
                             );
+                            if let Some(reason) = reason {
+                                ui.add_space(8.0);
+                                // selectable, so it can be copied into a bug report
+                                ui.add(
+                                    egui::Label::new(RichText::new(reason).monospace().size(11.0).color(AMBER))
+                                        .selectable(true)
+                                        .wrap(),
+                                );
+                            }
                         });
                     });
             });

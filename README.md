@@ -115,13 +115,17 @@ shrunk by a few hundredths of a millimetre.
 
 The preview uses wgpu (Direct3D 12, Metal, Vulkan or OpenGL). If no graphics adapter can be
 used, for example a blocklisted Linux driver, the app opens with OpenGL and no 3D preview:
-everything else still works, including the exports.
+everything else still works, including the exports, and the viewport shows why the preview
+couldn't start. On Windows the app first retries with Direct3D 12 alone, which falls back to
+WARP, Windows' software renderer, when the GPU driver has no Direct3D 12 (for example in a
+Parallels virtual machine).
 
 The app prints the graphics adapter it uses at startup (run it from a terminal to see it). Under
 WSL, Linux has no Vulkan driver for the Windows GPU, so the preview runs on llvmpipe, Mesa's
 CPU renderer: it works, just more slowly, and the `MESA` / `TU` / `ZINK` warnings it prints
 while looking for a GPU are harmless. `WGPU_BACKEND=gl` or `WGPU_BACKEND=vulkan` picks the
-graphics API.
+graphics API, and `MAGLABEL_ADAPTER=<part of its name>` the adapter: for example
+`MAGLABEL_ADAPTER="Basic Render"` for WARP, or `llvmpipe` on Linux.
 
 ## Builds for all three platforms
 
