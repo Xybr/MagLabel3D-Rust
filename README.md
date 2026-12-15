@@ -117,8 +117,11 @@ The preview uses wgpu (Direct3D 12, Metal, Vulkan or OpenGL). If no graphics ada
 used, for example a blocklisted Linux driver, the app opens with OpenGL and no 3D preview:
 everything else still works, including the exports, and the viewport shows why the preview
 couldn't start. On Windows the app first retries with Direct3D 12 alone, which falls back to
-WARP, Windows' software renderer, when the GPU driver has no Direct3D 12 (for example in a
-Parallels virtual machine).
+WARP, Windows' software renderer, when the GPU driver has no Direct3D 12.
+
+In Windows on a Parallels virtual machine (Apple silicon), Parallels' OpenGL driver runs the
+interface but draws the preview black, so the app uses Direct3D 12 there, which is WARP: it
+works, just more slowly.
 
 The app prints the graphics adapter it uses at startup (run it from a terminal to see it). Under
 WSL, Linux has no Vulkan driver for the Windows GPU, so the preview runs on llvmpipe, Mesa's
