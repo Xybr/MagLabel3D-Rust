@@ -5680,7 +5680,7 @@ SOFTWARE.
 ------------------------------------------------------------------------------
 MIT License (MIT)
 Used by:
-  - maglabel3d 0.1.0 (https://github.com/Xybr/MagLabel3D-Rust)
+  - maglabel3d 0.1.1 (https://github.com/Xybr/MagLabel3D-Rust)
 
 MIT License
 
