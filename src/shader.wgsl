@@ -195,3 +195,19 @@ fn fs_main(in: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f
     col = col + o.emissive.rgb;
     return vec4<f32>(linear_to_srgb(aces(col)), o.color.a);
 }
+
+// Diagnostics (MAGLABEL_DEBUG=flat / fixedpos, see render.rs)
+@fragment
+fn fs_flat(in: VsOut) -> @location(0) vec4<f32> {
+    return vec4<f32>(0.0, 1.0, 0.0, 1.0);
+}
+
+@vertex
+fn vs_fixed(v: VsIn) -> VsOut {
+    var out: VsOut;
+    out.clip = vec4<f32>(v.pos.xy / 80.0, 0.5, 1.0);
+    out.world = v.pos;
+    out.normal = v.normal;
+    out.light_clip = vec4<f32>(0.0, 0.0, 0.0, 1.0);
+    return out;
+}

@@ -110,7 +110,9 @@ pub struct Renderer {
 
 /// MAGLABEL_DEBUG: comma-separated switches for diagnosing a driver that draws the preview
 /// wrong. `red`: clear to red and draw nothing; `noshadow`: skip the shadow pass; `nobed`:
-/// skip the print bed; `noscene`: skip the label; `selftest`: print sampled preview pixels.
+/// skip the print bed; `noscene`: skip the label; `selftest`: print sampled preview pixels;
+/// `depthalways`: no depth test; `nocull`: no face culling; `flat`: paint everything green
+/// (trivial fragment shader); `fixedpos`: place vertices without the camera uniforms.
 fn debug_flags() -> &'static str {
     static FLAGS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     FLAGS.get_or_init(|| std::env::var("MAGLABEL_DEBUG").unwrap_or_default())
@@ -256,12 +258,14 @@ impl Renderer {
         };
 
         let make = |topology: wgpu::PrimitiveTopology, cull: Option<wgpu::Face>, transparent: bool, label: &str| {
+            let cull = if debug("nocull") { None } else { cull };
+            let depth_compare = if debug("depthalways") { wgpu::CompareFunction::Always } else { wgpu::CompareFunction::LessEqual };
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                 label: Some(label),
                 layout: Some(&layout),
                 vertex: wgpu::VertexState {
                     module: &shader,
-                    entry_point: Some("vs_main"),
+                    entry_point: Some(if debug("fixedpos") { "vs_fixed" } else { "vs_main" }),
                     compilation_options: Default::default(),
                     buffers: &[Some(vertex_layout.clone())],
                 },
@@ -274,14 +278,14 @@ impl Renderer {
                 depth_stencil: Some(wgpu::DepthStencilState {
                     format: DEPTH_FORMAT,
                     depth_write_enabled: Some(!transparent),
-                    depth_compare: Some(wgpu::CompareFunction::LessEqual),
+                    depth_compare: Some(depth_compare),
                     stencil: Default::default(),
                     bias: Default::default(),
                 }),
                 multisample: wgpu::MultisampleState { count: samples, ..Default::default() },
                 fragment: Some(wgpu::FragmentState {
                     module: &shader,
-                    entry_point: Some("fs_main"),
+                    entry_point: Some(if debug("flat") { "fs_flat" } else { "fs_main" }),
                     compilation_options: Default::default(),
                     targets: &[Some(wgpu::ColorTargetState {
                         format: COLOR_FORMAT,
