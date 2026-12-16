@@ -1,6 +1,6 @@
 [package]
 name = "maglabel3d"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Parametric magnetic label generator: raised or flush text on a plate with inserted magnets, exported as watertight multi-colour 3MF or STL"
 license = "MIT"
