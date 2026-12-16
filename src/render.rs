@@ -105,6 +105,18 @@ pub struct Renderer {
     face_wire: Option<GpuObject>,
     targets: Option<Targets>,
     pub texture_id: Option<egui::TextureId>,
+    frames: u32,
+}
+
+/// MAGLABEL_DEBUG: comma-separated switches for diagnosing a driver that draws the preview
+/// wrong. `red`: clear to red and draw nothing; `noshadow`: skip the shadow pass; `nobed`:
+/// skip the print bed; `noscene`: skip the label; `selftest`: print sampled preview pixels.
+fn debug_flags() -> &'static str {
+    static FLAGS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    FLAGS.get_or_init(|| std::env::var("MAGLABEL_DEBUG").unwrap_or_default())
+}
+fn debug(flag: &str) -> bool {
+    debug_flags().split(',').any(|f| f.trim() == flag)
 }
 
 fn flat_vertices(m: &Mesh) -> Vec<Vertex> {
@@ -372,6 +384,7 @@ impl Renderer {
             face_wire: None,
             targets: None,
             texture_id: None,
+            frames: 0,
         }
     }
 
@@ -421,6 +434,55 @@ impl Renderer {
         });
     }
 
+    /// Reads back a corner and the centre of the preview image and prints them (MAGLABEL_DEBUG
+    /// =selftest), to tell "the driver doesn't draw into it" from "egui doesn't show it".
+    fn self_test(&self, rs: &egui_wgpu::RenderState, size: [u32; 2]) {
+        let (device, queue) = (&rs.device, &rs.queue);
+        let Some(t) = &self.targets else { return };
+        let points = [(2, 2), (size[0] / 2, size[1] / 2), (size[0] / 2, size[1] - 3)];
+        let buf = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("self-test"),
+            size: 256 * points.len() as u64,
+            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+            mapped_at_creation: false,
+        });
+        let mut enc = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("self-test") });
+        for (i, &(x, y)) in points.iter().enumerate() {
+            enc.copy_texture_to_buffer(
+                wgpu::TexelCopyTextureInfo { texture: &t.color, mip_level: 0, origin: wgpu::Origin3d { x, y, z: 0 }, aspect: wgpu::TextureAspect::All },
+                wgpu::TexelCopyBufferInfo {
+                    buffer: &buf,
+                    layout: wgpu::TexelCopyBufferLayout { offset: 256 * i as u64, bytes_per_row: Some(256), rows_per_image: Some(1) },
+                },
+                wgpu::Extent3d { width: 1, height: 1, depth_or_array_layers: 1 },
+            );
+        }
+        queue.submit(Some(enc.finish()));
+        let (tx, rx) = std::sync::mpsc::channel();
+        buf.slice(..).map_async(wgpu::MapMode::Read, move |r| {
+            let _ = tx.send(r);
+        });
+        let _ = device.poll(wgpu::PollType::wait_indefinitely());
+        match rx.recv() {
+            Ok(Ok(())) => {
+                let Ok(data) = buf.slice(..).get_mapped_range() else {
+                    eprintln!("preview self-test: could not read the mapped buffer");
+                    return;
+                };
+                let px: Vec<String> = points
+                    .iter()
+                    .enumerate()
+                    .map(|(i, (x, y))| {
+                        let p = &data[256 * i..256 * i + 4];
+                        format!("({x},{y})=rgba({},{},{},{})", p[0], p[1], p[2], p[3])
+                    })
+                    .collect();
+                eprintln!("preview self-test [{}], {}x{}, msaa {}: {}", debug_flags(), size[0], size[1], self.samples, px.join(" "));
+            }
+            other => eprintln!("preview self-test: readback failed: {other:?}"),
+        }
+    }
+
     fn ensure_targets(&mut self, rs: &egui_wgpu::RenderState, size: [u32; 2]) {
         if self.targets.as_ref().is_some_and(|t| t.size == size) {
             return;
@@ -434,7 +496,7 @@ impl Renderer {
             sample_count: 1,
             dimension: wgpu::TextureDimension::D2,
             format: COLOR_FORMAT,
-            usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
         });
         let color_view = color.create_view(&Default::default());
@@ -523,7 +585,7 @@ impl Renderer {
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("preview") });
 
         // Shadow pass (label parts cast shadows)
-        {
+        if !debug("noshadow") {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("shadow"),
                 color_attachments: &[],
@@ -547,7 +609,8 @@ impl Renderer {
         }
 
         let targets = self.targets.as_ref().unwrap();
-        let bg = [0x09 as f32 / 255.0, 0x0c as f32 / 255.0, 0x11 as f32 / 255.0];
+        let red = debug("red");
+        let bg = if red { [1.0, 0.0, 0.0] } else { [0x09 as f32 / 255.0, 0x0c as f32 / 255.0, 0x11 as f32 / 255.0] };
         {
             let (view, resolve) = match &targets.msaa_view {
                 Some(m) => (m, Some(&targets.color_view)),
@@ -584,7 +647,9 @@ impl Renderer {
             };
 
             let cull = if style.slice_z.is_some() { 1 } else { 0 };
-            if style.wireframe {
+            let (no_scene, no_bed) = (red || debug("noscene"), red || debug("nobed"));
+            if no_scene {
+            } else if style.wireframe {
                 // lit lines in each part's colour
                 pass.set_pipeline(&self.line_pipeline);
                 for o in [&self.base_wire, &self.face_wire, &self.text_wire].into_iter().flatten() {
@@ -602,15 +667,17 @@ impl Renderer {
                 }
             }
             // Transparent: bed shadow, ghost magnets, X-ray plate
-            pass.set_pipeline(&self.mesh_pipelines[1][1]);
-            draw(&mut pass, &self.bed);
-            if style.show_ghosts {
+            if !no_bed {
+                pass.set_pipeline(&self.mesh_pipelines[1][1]);
+                draw(&mut pass, &self.bed);
+            }
+            if style.show_ghosts && !no_scene {
                 if let Some(g) = &self.ghosts {
                     pass.set_pipeline(&self.mesh_pipelines[0][1]);
                     draw(&mut pass, g);
                 }
             }
-            if style.xray && !style.wireframe {
+            if style.xray && !style.wireframe && !no_scene {
                 pass.set_pipeline(&self.mesh_pipelines[cull][1]);
                 for o in [&self.base, &self.face].into_iter().flatten() {
                     draw(&mut pass, o);
@@ -618,6 +685,12 @@ impl Renderer {
             }
         }
         queue.submit(Some(encoder.finish()));
+        if self.text.is_some() {
+            self.frames += 1; // frames with the label uploaded
+        }
+        if self.frames == 3 && debug("selftest") {
+            self.self_test(rs, size);
+        }
         let _ = &targets.color;
         self.texture_id
     }
