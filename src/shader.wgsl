@@ -115,7 +115,7 @@ fn shadow_visibility(light_clip: vec4<f32>) -> f32 {
     var sum = 0.0;
     for (var y = -1; y <= 1; y = y + 1) {
         for (var x = -1; x <= 1; x = x + 1) {
-            sum = sum + textureSampleCompareLevel(shadow_tex, shadow_samp, uv + vec2<f32>(f32(x), f32(y)) * texel * 1.5, depth);
+            sum = sum + textureSampleCompare(shadow_tex, shadow_samp, uv + vec2<f32>(f32(x), f32(y)) * texel * 1.5, depth);
         }
     }
     let inside = uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && p.z <= 1.0;
@@ -139,12 +139,15 @@ fn bed_grid(p: vec2<f32>, fw_in: vec2<f32>) -> vec2<f32> {
 
 @fragment
 fn fs_main(in: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
-    // derivatives first, while every fragment of the quad is still running
+    // Derivatives and the shadow lookup first, while every fragment of the quad is still
+    // running (before any discard). The lookup is textureSampleCompare, not ...Level: the
+    // Parallels OpenGL driver (Windows on Apple silicon) silently drops every draw whose shader
+    // uses the explicit-level form; the shadow map has one mip level, so they're the same here.
     let fw_bed = fwidth(in.world.xy);
+    let vis = shadow_visibility(in.light_clip);
     if (o.mat.w > 0.5 && in.world.z > g.params.x) {
         discard;
     }
-    let vis = shadow_visibility(in.light_clip);
     let mode = o.mat.z;
 
     if (mode > 0.5 && mode < 1.5) {

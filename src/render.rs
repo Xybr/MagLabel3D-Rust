@@ -118,22 +118,16 @@ fn debug_flags() -> &'static str {
     FLAGS.get_or_init(|| std::env::var("MAGLABEL_DEBUG").unwrap_or_default())
 }
 /// The preview shader, with parts removed for the MAGLABEL_DEBUG switches `nosample` (no
-/// shadow-map lookups), `implicitsample` (shadow lookups without an explicit level, before any
-/// discard), `nofwidth`, `nodiscard` and `nofront` (no front_facing).
+/// shadow-map lookups), `nofwidth`, `nodiscard` and `nofront` (no front_facing).
 fn shader_source() -> String {
     let mut s = include_str!("shader.wgsl").replace("\r\n", "\n");
     let mut swap = |from: &str, to: &str| {
         assert!(s.contains(from), "shader debug switch: {from:?} not found");
         s = s.replace(from, to);
     };
-    let lookup = "textureSampleCompareLevel(shadow_tex, shadow_samp, uv + vec2<f32>(f32(x), f32(y)) * texel * 1.5, depth)";
+    let lookup = "textureSampleCompare(shadow_tex, shadow_samp, uv + vec2<f32>(f32(x), f32(y)) * texel * 1.5, depth)";
     if debug("nosample") {
         swap(lookup, "0.0 * depth + 1.0");
-    }
-    if debug("implicitsample") {
-        swap(lookup, "textureSampleCompare(shadow_tex, shadow_samp, uv + vec2<f32>(f32(x), f32(y)) * texel * 1.5, depth)");
-        swap("    let vis = shadow_visibility(in.light_clip);\n", "");
-        swap("    let fw_bed = fwidth(in.world.xy);\n", "    let fw_bed = fwidth(in.world.xy);\n    let vis = shadow_visibility(in.light_clip);\n");
     }
     if debug("nofwidth") {
         swap("let fw_bed = fwidth(in.world.xy);", "let fw_bed = vec2<f32>(0.05);");

@@ -119,9 +119,12 @@ everything else still works, including the exports, and the viewport shows why t
 couldn't start. On Windows the app first retries with Direct3D 12 alone, which falls back to
 WARP, Windows' software renderer, when the GPU driver has no Direct3D 12.
 
-In Windows on a Parallels virtual machine (Apple silicon), Parallels' OpenGL driver runs the
-interface but draws the preview black, so the app uses Direct3D 12 there, which is WARP: it
-works, just more slowly.
+In Windows in a Parallels virtual machine (Apple silicon), the preview runs on Parallels'
+OpenGL driver. That driver silently drops draws whose shader samples a depth texture at an
+explicit mip level, so the preview shader avoids that form.
+
+If the preview looks wrong on some driver, `MAGLABEL_DEBUG=selftest` prints a few pixels of
+the preview image, and further switches turn parts of it off (see `src/render.rs`).
 
 The app prints the graphics adapter it uses at startup (run it from a terminal to see it). Under
 WSL, Linux has no Vulkan driver for the Windows GPU, so the preview runs on llvmpipe, Mesa's

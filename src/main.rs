@@ -1,8 +1,6 @@
 // No console window for the desktop app on Windows (release builds)
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use std::future::Future;
-
 mod app;
 
 use maglabel3d::{export, font::LabelFont, geometry::build_label, params::Params, readouts::readouts};
@@ -38,7 +36,7 @@ fn headless_export(params_path: &str, stem: &str) -> Result<(), String> {
 }
 
 /// `dx12_only`: the Windows retry, which lands on a DirectX 12 GPU or on WARP, Windows'
-/// software renderer, when the GPU picked first fails (e.g. in a Parallels VM).
+/// software renderer, when the GPU picked first fails.
 fn options(renderer: eframe::Renderer, dx12_only: bool) -> eframe::NativeOptions {
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_title("MagLabel 3D")
@@ -49,20 +47,6 @@ fn options(renderer: eframe::Renderer, dx12_only: bool) -> eframe::NativeOptions
         viewport = viewport.with_icon(icon);
     }
     eframe::NativeOptions { viewport, renderer, centered: true, wgpu_options: wgpu_options(dx12_only), ..Default::default() }
-}
-
-/// Whether one of the OpenGL adapters is Parallels' (see main).
-fn parallels_gl_present() -> bool {
-    let mut desc = eframe::egui_wgpu::WgpuSetupCreateNew::without_display_handle().instance_descriptor;
-    desc.backends = eframe::wgpu::Backends::GL;
-    let instance = eframe::wgpu::Instance::new(desc);
-    // Native enumeration finishes on the first poll.
-    let mut fut = std::pin::pin!(instance.enumerate_adapters(eframe::wgpu::Backends::GL));
-    let mut cx = std::task::Context::from_waker(std::task::Waker::noop());
-    match fut.as_mut().poll(&mut cx) {
-        std::task::Poll::Ready(adapters) => adapters.iter().any(|a| a.get_info().name.to_lowercase().contains("parallels")),
-        std::task::Poll::Pending => false,
-    }
 }
 
 /// egui-wgpu's setup, except that the device asks only for limits the adapter has. egui-wgpu
@@ -152,14 +136,8 @@ fn main() {
     let run = |renderer, dx12_only| {
         eframe::run_native("MagLabel 3D", options(renderer, dx12_only), Box::new(|cc| Ok(Box::new(app::MagLabelApp::new(cc)))))
     };
-    // Parallels' OpenGL driver (Windows on Apple silicon) runs the UI but draws the preview
-    // black; Direct3D 12 there is WARP, which works. MAGLABEL_ADAPTER still overrides.
-    let dx12_first = cfg!(windows) && std::env::var_os("MAGLABEL_ADAPTER").is_none() && parallels_gl_present();
-    if dx12_first {
-        eprintln!("Parallels OpenGL driver found; using Direct3D 12 (WARP) for the preview");
-    }
-    let mut result = run(eframe::Renderer::Wgpu, dx12_first);
-    if let (Err(e), true) = (&result, cfg!(windows) && !dx12_first) {
+    let mut result = run(eframe::Renderer::Wgpu, false);
+    if let (Err(e), true) = (&result, cfg!(windows)) {
         eprintln!("wgpu renderer unavailable ({e}); retrying with DirectX 12 only");
         result = run(eframe::Renderer::Wgpu, true);
     }
